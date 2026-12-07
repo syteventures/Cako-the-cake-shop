@@ -5,6 +5,7 @@ import { CAKES, bySlug } from './data.mjs';
 export const WA = 'https://wa.me/918446966779';
 export const TEL = 'tel:+918446966779';
 export const PHONE_TEXT = '+91 84469 66779';
+export const EMAIL = ''; // the shop's email; the footer Contact column shows it only when this is filled in
 export const ADDRESS = 'Survey 658/9, Ambika Nagar, Upper Kondhwa Road, Bibvewadi, Pune 411037';
 export const waText = (t) => `${WA}?text=${encodeURIComponent(t)}`;
 export const WA_ORDER = waText('Hello Cako, I\'d like to order a cake.');

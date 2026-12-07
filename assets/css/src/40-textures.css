@@ -197,8 +197,6 @@ html[data-motion="paused"] .inside__row[aria-hidden="true"] { display: none; }
 .inside__fig img, .inside__card img { transition: transform 1.2s var(--ease-out); }
 @media (hover: hover) { .inside__fig:hover img, .inside__card:hover img { transform: scale(1.05); } }
 
-.foot__deva { font-family: var(--f-deva); font-weight: 400; margin-left: .35em; opacity: .9; }
-
 /* ==========================================================================
    v8: hero background = the real Cako sign wall (hero-sign photo), kept translucent so it reads as the room
    behind the content. The photo sits on the maroon ground at partial opacity; the Cako sign lands in the gap
@@ -464,6 +462,14 @@ html[data-motion="paused"] .inside__row[aria-hidden="true"] { display: none; }
    ========================================================================== */
 @media (min-width: 960px) {
   .hero { padding-top: calc(var(--top-h) + 104px + 56px); }
+}
+
+/* ==========================================================================
+   v24: hero: the headline block and the cake sit lower on the screen (55px more room under the nav ribbon, on 960px and wider).
+   Tweak --hero-drop: bigger = lower, smaller = higher.
+   ========================================================================== */
+@media (min-width: 960px) {
+  .hero { --hero-drop: 55px; padding-top: calc(var(--top-h) + 104px + 56px + var(--hero-drop)); }
 }
 
 /* ==========================================================================

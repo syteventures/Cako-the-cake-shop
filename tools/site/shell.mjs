@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { SITE, DIRECTIONS, icon, part, root } from './data.mjs';
-import { WA_ORDER, TEL, PHONE_TEXT, ADDRESS } from './content.mjs';
+import { WA_ORDER, TEL, PHONE_TEXT, ADDRESS, EMAIL } from './content.mjs';
 
 export const NAV = [['index.html', 'Home'], ['cakes.html', 'Cakes'], ['order.html', 'Order'], ['visit.html', 'Visit'], ['gallery.html', 'Gallery']];
 // header nav (copy deck): Cakes, Occasions, Order, Visit
@@ -86,20 +86,17 @@ ${body}
   <div class="wrap">
     <div class="foot__grid">
       <div class="foot__brand">
-        <a href="index.html" aria-label="Cako Cake, home"><img src="assets/brand/cako-badge.svg" width="88" height="88" alt="" loading="lazy"></a>
-        <p class="foot__tag"><span class="foot__name">Cako Cake <span class="foot__deva" lang="mr">केको केक</span></span> A vegetarian-only cake shop and bakery.</p>
-        <address><a href="${DIRECTIONS}" target="_blank" rel="noopener">${ADDRESS}</a><br><a class="tnum" href="${TEL}">${PHONE_TEXT}</a>, call or WhatsApp</address>
+        <a class="foot__logo" href="index.html" aria-label="Cako Cake, home"><img src="assets/brand/cako-badge.svg" width="88" height="88" alt="" loading="lazy" decoding="async"></a>
+        <p class="foot__name">Cako Cake Shop</p>
+        <address class="foot__address">
+          <a href="${DIRECTIONS}" target="_blank" rel="noopener">${ADDRESS}</a>
+        </address>
       </div>
-      <div class="foot__col"><h2 class="foot__h">Hours</h2><p>Open every day, 11 am to 12 midnight</p>${statusPill()}</div>
-      <div class="foot__col"><h2 class="foot__h">Pages</h2><ul class="foot__links"><li><a href="cakes.html">Cakes</a></li><li><a href="order.html">Order a cake</a></li><li><a href="visit.html">Visit</a></li><li><a href="${DIRECTIONS}" target="_blank" rel="noopener">Get directions</a></li></ul></div>
-      <div class="foot__col">
-        <h2 class="foot__h">This site</h2>
-        <p class="small">This is a demo site. Prices and reviews are samples until Cako confirms them.</p>
-        <a class="link" href="#main">Back to top</a>
-        <button class="motion-link" type="button" aria-pressed="false" data-motion-toggle><span data-motion-label>Pause motion</span></button>
-      </div>
+      <div class="foot__col"><h2 class="foot__h">Hours</h2><p class="foot__hours"><span>Open every day</span><span>11 am to 12 midnight</span></p>${statusPill()}</div>
+      <div class="foot__col"><h2 class="foot__h" id="foot-pages">Pages</h2><nav aria-labelledby="foot-pages"><ul class="foot__links"><li><a href="cakes.html">Cakes</a></li><li><a href="order.html">Order a cake</a></li><li><a href="visit.html">Visit</a></li><li><a href="${DIRECTIONS}" target="_blank" rel="noopener">Get directions</a></li></ul></nav></div>
+      <div class="foot__col"><h2 class="foot__h" id="foot-contact">Contact</h2><ul class="foot__links foot__contact" aria-labelledby="foot-contact"><li class="foot__wa"><a class="btn btn--secondary" href="${TEL}">${icon('i-phone')}<span>Call now</span></a></li><li class="foot__wa"><a class="btn btn--primary" href="${WA_ORDER}" target="_blank" rel="noopener">${icon('b-whatsapp', 1)}<span>Chat on WhatsApp</span></a></li>${EMAIL ? `<li><span class="foot__lbl">Email</span><a href="mailto:${EMAIL}">${EMAIL}</a></li>` : ''}</ul></div>
     </div>
-    <div class="foot__legal"><p>© 2026 Cako Cake</p><p>Bibvewadi, Pune</p></div>
+    <div class="foot__legal"><p>© ${new Date().getFullYear()} Cako Cake · Bibvewadi, Pune</p><div class="foot__tools"><a class="link" href="#main">Back to top</a><button class="motion-link" type="button" aria-pressed="false" data-motion-toggle><span data-motion-label>Pause motion</span></button></div></div>
   </div>
 </footer>
 <nav class="actionbar" aria-label="Quick actions">
