@@ -308,7 +308,7 @@
       var sSide = Dp / (Dp + 1 - 1 / (Dp + 1));   // scale where the ring is widest
       var spanS = 2 * ((r * Dp) / Math.sqrt((Dp + 1) * (Dp + 1) - 1) + 0.46 * sSide); // ring width, cakes included
       var perS = margin - topOff + pcS + pbS * 1.35 + thick + 0.02; // top margin .. the plate's shadow
-      var S = Math.min(h / perS, narrow ? w * 0.54 : w / spanS, 360);
+      var S = Math.min(h / perS, narrow ? w * 0.40 : w / spanS, 360);
       G.S = S; G.R = r * S; G.H = Hs * S; G.D = Dp; G.q = q;
       G.cx = w / 2;
       G.hz = (margin - topOff) * S + Math.max(0, (h - perS * S) / 2);
