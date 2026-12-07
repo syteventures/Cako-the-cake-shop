@@ -706,3 +706,9 @@ html.has-motion .custom__sketch-note { display: block; }
 
 /* inside: the "More of the shop" line sits exactly in the centre */
 .inside__hint { text-align: center; margin-inline: auto; justify-self: center; }
+
+
+/* phone hero: keep the animated cake comfortably below the two-line headline */
+@media (max-width: 959.98px) {
+  .hero__stage { padding-top: 52px; }
+}
