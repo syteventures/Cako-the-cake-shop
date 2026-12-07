@@ -168,12 +168,16 @@
 /* the one action */
 .top__order { box-shadow: 0 0 0 1px rgba(255, 213, 150, .6), 0 10px 24px -12px rgba(0, 0, 0, .6); }
 .top .top__order { display: none; }
+.top .top__callnow { display: none; gap: 8px; }
+.top .top__callnow .icon { width: 18px; height: 18px; }
+@media (min-width: 960px) and (max-width: 1139.98px) { .top .top__callnow span { display: none; } .top .top__callnow { padding: 0 14px; } } /* icon only while the nav is tight */
 
 @media (min-width: 960px) {
   .nav .nav__side { display: flex; align-items: center; gap: clamp(6px, 1.4vw, 22px); }
   .nav__side--l { grid-column: 1; justify-self: end; }
   .nav__side--r { grid-column: 3; grid-row: 1; justify-self: start; }
   .top .top__order { display: inline-flex; }
+  .top .top__callnow { display: inline-flex; }
   .top .menu-btn { display: none; }
   .nav__side a {
     position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px;

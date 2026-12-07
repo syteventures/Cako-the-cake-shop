@@ -1,5 +1,5 @@
 // Visit page (brief section 12, "is it open right now?"). Copy: _workfiles/content.md "VISIT", word for word.
-// Three sections: the hero, "Hours and directions" (hours, finding us, address and map in one) and "Visiting questions" (with Talk to us).
+// Three sections: the hero, "Hours and directions" (hours, finding us, address and map in one) and "Visiting questions".
 // Styles: assets/css/src/20-pages.css (vhero, vaddr, vmap, vfaq, vtalk) and the v26 block at the end of assets/css/src/40-textures.css.
 // Behaviour: assets/js/parts/midnight.js (the live hours dial) and assets/js/site.js (today's row, copy address, map facade).
 import { DIRECTIONS, icon, live, part } from './data.mjs';
@@ -133,14 +133,6 @@ export default page({
       <h2 class="h2 vfaq__title" id="faq-title">Visiting questions</h2>
       <div class="vfaq__list">
         ${faqList(VISIT_FAQ)}
-      </div>
-      <div class="vfaq__talk" id="contact" role="group" aria-labelledby="contact-title">
-        <h3 class="vplan__h" id="contact-title">Talk to us</h3>
-        <ul class="vtalk__list" role="list">
-          <li><span class="vtalk__k">Call<span class="visually-hidden">:</span></span> <a class="vtalk__v" href="${TEL}">${PHONE_TEXT}</a></li>
-          <li><span class="vtalk__k">WhatsApp<span class="visually-hidden">:</span></span> <a class="vtalk__v" href="${WA}" target="_blank" rel="noopener">${PHONE_TEXT}</a></li>
-          <li><span class="vtalk__v vtalk__v--plain">Every day, 11 am to 12 midnight</span></li>
-        </ul>
       </div>
     </div>
   </section>`,

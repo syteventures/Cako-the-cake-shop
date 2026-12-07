@@ -816,7 +816,8 @@ html[data-motion=paused] .page-cakes .ccta__ribbon { animation-play-state: pause
 
 /* Visit Visiting questions: match the Hours section's midnight ground and star field. */
 .page-visit .vfaq {
-  background-color: var(--night-3, #5E0B11);
+  background-color: var(--night, #A3141C); /* the hero red used across the site */
+  padding-bottom: clamp(48px, 5vw, 72px); /* shorter: less empty space under the questions */
   background-image:
     radial-gradient(40% 50% at 30% 50%, rgba(255, 190, 120, .1), transparent 70%),
     radial-gradient(1.2px 1.2px at 12% 18%, rgba(255, 240, 215, .7), transparent 2px),

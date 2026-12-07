@@ -624,13 +624,11 @@ html[data-motion="paused"] .inside__row[aria-hidden="true"] { display: none; }
 @media (min-width: 1000px) {
   .page-visit .vplan__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(40px, 5.5vw, 88px); }
 }
-/* questions + contact */
-.page-visit .vfaq__talk { display: grid; gap: 10px; align-content: start; margin-top: clamp(32px, 4vw, 48px); }
+/* questions: heading on the left, the list on the right (the "Talk to us" block was removed) */
 @media (min-width: 1200px) {
-  .page-visit .vfaq__grid { grid-template-rows: auto 1fr; }
+  .page-visit .vfaq__grid { align-items: start; }
   .page-visit .vfaq__title { grid-column: 1 / span 4; grid-row: 1; }
-  .page-visit .vfaq__list { grid-column: 6 / -1; grid-row: 1 / span 2; }
-  .page-visit .vfaq__talk { grid-column: 1 / span 4; grid-row: 2; margin-top: 8px; }
+  .page-visit .vfaq__list { grid-column: 6 / -1; grid-row: 1; }
 }
 /* v26 fixes: the hours list keeps its old 7 / -1 column rule from when it sat in a 12-column grid; here it is a plain block.
    The address lines are a little smaller so they fit the column, and the section title stays on one line. */
@@ -640,7 +638,3 @@ html[data-motion="paused"] .inside__row[aria-hidden="true"] { display: none; }
 .page-visit .vplan__block { grid-template-columns: minmax(0, 1fr); }
 .page-visit .vplan__col { grid-template-columns: minmax(0, 1fr); }
 .page-visit .vplan__col > .vmap { grid-column: auto; }
-.page-visit .vfaq__talk { grid-template-columns: minmax(0, 1fr); }
-.page-visit .vfaq__talk .vtalk__list { grid-column: auto; }
-@media (min-width: 1200px) { .page-visit .vfaq__talk { margin-top: clamp(36px, 3.4vw, 52px); } }
-.page-visit .vfaq__talk .vtalk__list { border-top: 0; }

@@ -62,6 +62,7 @@ ${part('sprite.html')}
       <ul class="nav__side nav__side--r">${side(['gallery.html', 'visit.html'])}</ul>
     </nav>
     <div class="top__right">
+      <a class="btn btn--secondary btn--sm top__callnow" aria-label="Call now" href="${TEL}">${icon('i-phone')}<span>Call now</span></a>
       <a class="btn btn--primary btn--sm top__order" href="order.html"${current('order.html')}>Order a cake</a>
       <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>${icon('i-menu')}<span class="visually-hidden">Menu</span></button>
     </div>

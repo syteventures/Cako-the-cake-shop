@@ -458,12 +458,16 @@ a:hover { text-decoration-thickness: 2px; }
 /* the one action */
 .top__order { box-shadow: 0 0 0 1px rgba(255, 213, 150, .6), 0 10px 24px -12px rgba(0, 0, 0, .6); }
 .top .top__order { display: none; }
+.top .top__callnow { display: none; gap: 8px; }
+.top .top__callnow .icon { width: 18px; height: 18px; }
+@media (min-width: 960px) and (max-width: 1139.98px) { .top .top__callnow span { display: none; } .top .top__callnow { padding: 0 14px; } } /* icon only while the nav is tight */
 
 @media (min-width: 960px) {
   .nav .nav__side { display: flex; align-items: center; gap: clamp(6px, 1.4vw, 22px); }
   .nav__side--l { grid-column: 1; justify-self: end; }
   .nav__side--r { grid-column: 3; grid-row: 1; justify-self: start; }
   .top .top__order { display: inline-flex; }
+  .top .top__callnow { display: inline-flex; }
   .top .menu-btn { display: none; }
   .nav__side a {
     position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px;
@@ -3404,7 +3408,8 @@ html[data-motion=paused] .page-cakes .ccta__ribbon { animation-play-state: pause
 
 /* Visit Visiting questions: match the Hours section's midnight ground and star field. */
 .page-visit .vfaq {
-  background-color: var(--night-3, #5E0B11);
+  background-color: var(--night, #A3141C); /* the hero red used across the site */
+  padding-bottom: clamp(48px, 5vw, 72px); /* shorter: less empty space under the questions */
   background-image:
     radial-gradient(40% 50% at 30% 50%, rgba(255, 190, 120, .1), transparent 70%),
     radial-gradient(1.2px 1.2px at 12% 18%, rgba(255, 240, 215, .7), transparent 2px),
@@ -4474,13 +4479,11 @@ html[data-motion="paused"] .inside__row[aria-hidden="true"] { display: none; }
 @media (min-width: 1000px) {
   .page-visit .vplan__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(40px, 5.5vw, 88px); }
 }
-/* questions + contact */
-.page-visit .vfaq__talk { display: grid; gap: 10px; align-content: start; margin-top: clamp(32px, 4vw, 48px); }
+/* questions: heading on the left, the list on the right (the "Talk to us" block was removed) */
 @media (min-width: 1200px) {
-  .page-visit .vfaq__grid { grid-template-rows: auto 1fr; }
+  .page-visit .vfaq__grid { align-items: start; }
   .page-visit .vfaq__title { grid-column: 1 / span 4; grid-row: 1; }
-  .page-visit .vfaq__list { grid-column: 6 / -1; grid-row: 1 / span 2; }
-  .page-visit .vfaq__talk { grid-column: 1 / span 4; grid-row: 2; margin-top: 8px; }
+  .page-visit .vfaq__list { grid-column: 6 / -1; grid-row: 1; }
 }
 /* v26 fixes: the hours list keeps its old 7 / -1 column rule from when it sat in a 12-column grid; here it is a plain block.
    The address lines are a little smaller so they fit the column, and the section title stays on one line. */
@@ -4490,10 +4493,6 @@ html[data-motion="paused"] .inside__row[aria-hidden="true"] { display: none; }
 .page-visit .vplan__block { grid-template-columns: minmax(0, 1fr); }
 .page-visit .vplan__col { grid-template-columns: minmax(0, 1fr); }
 .page-visit .vplan__col > .vmap { grid-column: auto; }
-.page-visit .vfaq__talk { grid-template-columns: minmax(0, 1fr); }
-.page-visit .vfaq__talk .vtalk__list { grid-column: auto; }
-@media (min-width: 1200px) { .page-visit .vfaq__talk { margin-top: clamp(36px, 3.4vw, 52px); } }
-.page-visit .vfaq__talk .vtalk__list { border-top: 0; }
 
 /* ==== src/90-motion.css ==== */
 /* ---------------------------------------------------------------- motion support (motion.js; brief section 13) */
