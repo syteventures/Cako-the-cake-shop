@@ -56,6 +56,7 @@ ${jsonld}
 ${part('sprite.html')}
 <header class="top" data-top>
   <div class="wrap top__bar">
+    <a class="top__logo" href="index.html" aria-label="Cako Cake, home"><img src="/assets/brand/cako-badge.svg" width="44" height="44" alt=""></a>
     <nav class="nav" aria-label="Main">
       <ul class="nav__side nav__side--l">${side(['index.html', 'cakes.html', 'index.html#occasions'])}</ul>
       <a class="brand" href="index.html" aria-label="Cako Cake, home"><span class="brand__bow" aria-hidden="true"></span><img src="assets/brand/cako-badge.svg" width="76" height="76" alt=""></a>

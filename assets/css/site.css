@@ -4568,7 +4568,7 @@ html[data-motion="paused"] .inside__row[aria-hidden="true"] { display: none; }
     background:
       radial-gradient(75% 38% at 50% 58%, rgba(255, 190, 110, .16), transparent 72%),
       linear-gradient(to top, rgba(46, 8, 12, .6), transparent 30%),
-      linear-gradient(170deg, #4A0E14 0%, #6A1119 34%, #8E1219 66%, #B01418 100%); /* the same four reds as the desktop hero ground */
+      linear-gradient(170deg, #580F16 0%, #681118 26%, #7C131A 58%, #8E1218 100%); /* the deep wine-to-red of the phone hero (sampled from your screenshot) */
   }
 }
 
@@ -4602,4 +4602,77 @@ html.lenis, html.lenis body { height: auto; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+
+/* ==========================================================================
+   v28: phones (under 960px), tap targets. The "Try: ..." cake links inside the occasion cards were only 18px tall; they get a
+   taller tap area (the text does not move).
+   ========================================================================== */
+@media (max-width: 959.98px) {
+  .tag__try a { padding-block: 9px; }
+}
+
+/* ==========================================================================
+   v29: phones (under 960px), calmer reds everywhere. The site's main red was too bright on phone screens, so on phones the
+   page reds step one shade deeper: --night (hero, flavours, occasions, visit, FAQ) becomes the deeper #8E1218 and --night-2
+   (counter, FAQ band) becomes #7A1017. The deepest red (--night-3) and the red buttons are unchanged. Desktop is unchanged.
+   To make phones even deeper, darken these two numbers; to bring the old brightness back, delete this block.
+   ========================================================================== */
+@media (max-width: 959.98px) {
+  :root { --night: #8E1218; --night-2: #7A1017; }
+}
+
+/* ==========================================================================
+   v30: phones (under 960px), "On the counter tonight": the pattern behind the section is very light. The gold arches are
+   drawn at 5% (were 20%), the warm glow at the top is softer, and the little doodles (cupcake, balloons, cake slice) are faded.
+   Tweak: stroke-opacity='.05' is the arch strength, .45 is the doodle strength. Desktop is unchanged.
+   ========================================================================== */
+@media (max-width: 959.98px) {
+  .sec.counter {
+    background-image:
+      radial-gradient(60% 50% at 30% 0%, rgba(255, 200, 140, .08), transparent 70%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='120'%3E%3Cpath d='M12 120V46a30 30 0 0 1 60 0v74' fill='none' stroke='%23FFD58A' stroke-opacity='.05' stroke-width='2'/%3E%3C/svg%3E");
+  }
+  .counter__doodles { opacity: .45; }
+}
+
+/* ==========================================================================
+   v31: phones (under 960px), "Start with a flavour": the fan of three cake cards sits higher, closer to the flavour list
+   (the area holding the cards is 290px tall instead of 420px, and the cards sit on its bottom edge). Smaller = higher.
+   ========================================================================== */
+@media (max-width: 959.98px) {
+  .flavours__table { min-height: 290px; }
+}
+
+/* ==========================================================================
+   v32: phones (under 960px): the bottom bar (WhatsApp / Call / Directions) is removed. A "Call now" button sits in the top
+   navbar, on the left of the menu (hamburger) button. WhatsApp, Call and Directions are still in the menu and in the page
+   buttons. To bring the bottom bar back, delete this block.
+   ========================================================================== */
+@media (max-width: 959.98px) {
+  :root { --bar-h: 0rem; }
+  .actionbar { display: none !important; }
+  body { padding-bottom: env(safe-area-inset-bottom); }
+  /* text only so it stays clear of the logo badge in the middle of the bar; on very narrow phones (under 340px) just the phone icon */
+  .top .top__callnow { display: inline-flex; padding: 0 13px; min-height: 38px; font-size: .86rem; white-space: nowrap; }
+  .top .top__callnow .icon { display: none; }
+}
+@media (max-width: 339.98px) {
+  .top .top__callnow { padding: 0; width: 40px; min-height: 40px; justify-content: center; }
+  .top .top__callnow .icon { display: block; width: 18px; height: 18px; }
+  .top .top__callnow span { display: none; }
+}
+
+/* ==========================================================================
+   v33: PHONES ONLY (under 960px): the Cako logo badge moves from the middle of the ribbon to the left end of the navbar (a
+   small round badge that links home). The pink bow stays on the ribbon, without the badge. On PC the badge stays in the
+   middle of the ribbon and the small left logo is not shown.
+   ========================================================================== */
+.top .top__logo { display: none; }
+@media (max-width: 959.98px) {
+  .top__bar { position: relative; }
+  .top .top__logo { display: inline-flex; position: absolute; left: 0; top: 50%; translate: 0 -50%; width: 44px; height: 44px; border-radius: 50%; z-index: 3; transition: transform .5s var(--ease-out); }
+  .top .top__logo:hover { transform: rotate(-8deg); }
+  .top .top__logo img { display: block; width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 0 0 2px #FFF8F0, 0 0 0 3.5px rgba(242, 194, 122, .9); }
+  .brand img { display: none; }
 }
