@@ -673,3 +673,19 @@ html[data-motion="paused"] .inside__row[aria-hidden="true"] { display: none; }
   .hero__panel { width: max-content; max-width: none; }
   .hero__panel .hero__facts span { white-space: nowrap; }
 }
+
+/* ==========================================================================
+   v27: PHONES ONLY (under 960px): hero without the shop photo. A rich cherry-red ground in the site's own reds with a warm
+   gold glow behind the cake. Desktop keeps the shop photo. Tweak: the three colours of the linear-gradient, and the
+   .32 / .16 numbers (strength of the gold glow behind the cake and the pink bloom top-left).
+   ========================================================================== */
+@media (max-width: 959.98px) {
+  .hero { --hero-blur: 0px; }
+  .hero::before {
+    inset: 0; filter: none; opacity: 1; -webkit-mask-image: none; mask-image: none;
+    background:
+      radial-gradient(75% 38% at 50% 58%, rgba(255, 190, 110, .16), transparent 72%),
+      linear-gradient(to top, rgba(46, 8, 12, .6), transparent 30%),
+      linear-gradient(170deg, #4A0E14 0%, #6A1119 34%, #8E1219 66%, #B01418 100%); /* the same four reds as the desktop hero ground */
+  }
+}
