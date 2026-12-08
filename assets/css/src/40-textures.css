@@ -464,11 +464,11 @@ html[data-motion="paused"] .inside__row[aria-hidden="true"] { display: none; }
 }
 
 /* ==========================================================================
-   v24: hero: the headline block and the cake sit lower on the screen (55px more room under the nav ribbon, on 960px and wider).
+   v24: hero: the headline block and the cake sit lower on the screen (15px more room under the nav ribbon, on 960px and wider).
    Tweak --hero-drop: bigger = lower, smaller = higher.
    ========================================================================== */
 @media (min-width: 960px) {
-  .hero { --hero-drop: 55px; padding-top: calc(var(--top-h) + 104px + 56px + var(--hero-drop)); }
+  .hero { --hero-drop: 15px; padding-top: calc(var(--top-h) + 104px + 56px + var(--hero-drop)); }
 }
 
 /* ==========================================================================
@@ -688,4 +688,16 @@ html[data-motion="paused"] .inside__row[aria-hidden="true"] { display: none; }
       linear-gradient(to top, rgba(46, 8, 12, .6), transparent 30%),
       linear-gradient(170deg, #4A0E14 0%, #6A1119 34%, #8E1219 66%, #B01418 100%); /* the same four reds as the desktop hero ground */
   }
+}
+
+/* ==========================================================================
+   v27: the "Facing you" card under the hero cake (photo, caption, "Facing you: ...", "Drag to turn" and its pause button) is
+   removed. It is only hidden, so the page script keeps working. The cake still turns; the footer's "Pause motion" link
+   still stops it. To bring the card back, delete this block.
+   ========================================================================== */
+.hero .hero__under { display: none; }
+/* with the card gone, the facts / open-now / delivery lines no longer need to be pushed down to meet it: they follow the buttons
+   (--hero-meta-drop was 285px). Raise the 36px to leave a bigger gap under the buttons. */
+@media (min-width: 960px) {
+  .hero { --hero-meta-drop: calc(var(--hero-facts-rise, 30px) + 36px); }
 }
