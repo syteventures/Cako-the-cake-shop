@@ -184,7 +184,8 @@
       root.classList.add('is-live');
       s.anims = spins.map(function (el) { return el.getAnimations ? el.getAnimations()[0] : null; });
       s.v = 0.1 * dir; // it arrives with a flick and settles into the idle spin
-      scroll();
+      // the scroll "explode" is for PC only: on phones (under 960px) the cake stays the same when you scroll
+      if (!(W.matchMedia && W.matchMedia('(max-width: 959.98px)').matches)) scroll();
       if (mq && mq.addEventListener) mq.addEventListener('change', function (e) { if (e.matches) rest(); });
     } else {
       root.classList.add('is-still');
