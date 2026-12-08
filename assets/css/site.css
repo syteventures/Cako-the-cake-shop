@@ -2598,6 +2598,24 @@ html.has-motion .custom__sketch-note { display: block; }
   .hero__stage { padding-top: 52px; }
 }
 
+/* phones: no facts box and no cake photo card under the hero (the cake animation above stays) */
+@media (max-width: 959.98px) {
+  .hero .hero__panel, .hero .hero__under { display: none; }
+}
+
+/* phones: breathing room between the hero text and the ticker strip */
+@media (max-width: 959.98px) {
+  .hero { padding-bottom: 44px; }
+}
+
+/* phones: counter turntable. The cake and its name card sit together (stage, card, then the arrows), so the name is
+   visible while you look at the cake. */
+@media (max-width: 699.98px) {
+  .tt.is-ready .tt__stage { order: 1; height: clamp(250px, 72vw, 310px); }
+  .tt.is-ready .tt__card { order: 2; margin-top: 4px; gap: 10px; padding: 20px 22px; }
+  .tt.is-ready .tt__bar { order: 3; margin-top: 16px; }
+}
+
 /* ==== src/20-pages.css ==== */
 /* ---------------------------------------------------------------- inner pages: cakes.html, order.html, visit.html (brief sections 10 to 12)
    Every class here is page-scoped, so nothing collides with the home page (10-home.css):
@@ -4328,11 +4346,11 @@ html[data-motion="paused"] .inside__row[aria-hidden="true"] { display: none; }
 }
 
 /* ==========================================================================
-   v24: hero: the headline block and the cake sit lower on the screen (55px more room under the nav ribbon, on 960px and wider).
+   v24: hero: the headline block and the cake sit lower on the screen (15px more room under the nav ribbon, on 960px and wider).
    Tweak --hero-drop: bigger = lower, smaller = higher.
    ========================================================================== */
 @media (min-width: 960px) {
-  .hero { --hero-drop: 55px; padding-top: calc(var(--top-h) + 104px + 56px + var(--hero-drop)); }
+  .hero { --hero-drop: 15px; padding-top: calc(var(--top-h) + 104px + 56px + var(--hero-drop)); }
 }
 
 /* ==========================================================================
@@ -4538,6 +4556,34 @@ html[data-motion="paused"] .inside__row[aria-hidden="true"] { display: none; }
   .hero__panel .hero__facts span { white-space: nowrap; }
 }
 
+/* ==========================================================================
+   v27: PHONES ONLY (under 960px): hero without the shop photo. A rich cherry-red ground in the site's own reds with a warm
+   gold glow behind the cake. Desktop keeps the shop photo. Tweak: the three colours of the linear-gradient, and the
+   .32 / .16 numbers (strength of the gold glow behind the cake and the pink bloom top-left).
+   ========================================================================== */
+@media (max-width: 959.98px) {
+  .hero { --hero-blur: 0px; }
+  .hero::before {
+    inset: 0; filter: none; opacity: 1; -webkit-mask-image: none; mask-image: none;
+    background:
+      radial-gradient(75% 38% at 50% 58%, rgba(255, 190, 110, .16), transparent 72%),
+      linear-gradient(to top, rgba(46, 8, 12, .6), transparent 30%),
+      linear-gradient(170deg, #4A0E14 0%, #6A1119 34%, #8E1219 66%, #B01418 100%); /* the same four reds as the desktop hero ground */
+  }
+}
+
+/* ==========================================================================
+   v27: the "Facing you" card under the hero cake (photo, caption, "Facing you: ...", "Drag to turn" and its pause button) is
+   removed. It is only hidden, so the page script keeps working. The cake still turns; the footer's "Pause motion" link
+   still stops it. To bring the card back, delete this block.
+   ========================================================================== */
+.hero .hero__under { display: none; }
+/* with the card gone, the facts / open-now / delivery lines no longer need to be pushed down to meet it: they follow the buttons
+   (--hero-meta-drop was 285px). Raise the 36px to leave a bigger gap under the buttons. */
+@media (min-width: 960px) {
+  .hero { --hero-meta-drop: calc(var(--hero-facts-rise, 30px) + 36px); }
+}
+
 /* ==== src/90-motion.css ==== */
 /* ---------------------------------------------------------------- motion support (motion.js; brief section 13) */
 html.lenis, html.lenis body { height: auto; }
@@ -4556,38 +4602,4 @@ html.lenis, html.lenis body { height: auto; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
-}
-
-/* phones: no facts box and no cake photo card under the hero (the cake animation above stays) */
-@media (max-width: 959.98px) {
-  .hero .hero__panel, .hero .hero__under { display: none; }
-}
-
-/* phones: breathing room between the hero text and the ticker strip */
-@media (max-width: 959.98px) {
-  .hero { padding-bottom: 44px; }
-}
-
-/* phones: counter turntable. The cake and its name card sit together (stage, card, then the arrows), so the name is
-   visible while you look at the cake. */
-@media (max-width: 699.98px) {
-  .tt.is-ready .tt__stage { order: 1; height: clamp(250px, 72vw, 310px); }
-  .tt.is-ready .tt__card { order: 2; margin-top: 4px; gap: 10px; padding: 20px 22px; }
-  .tt.is-ready .tt__bar { order: 3; margin-top: 16px; }
-}
-
-/* ==========================================================================
-   v27: PHONES ONLY (under 960px): hero without the shop photo. A rich cherry-red ground in the site's own reds with a warm
-   gold glow behind the cake. Desktop keeps the shop photo. Tweak: the three colours of the linear-gradient, and the
-   .32 / .16 numbers (strength of the gold glow behind the cake and the pink bloom top-left).
-   ========================================================================== */
-@media (max-width: 959.98px) {
-  .hero { --hero-blur: 0px; }
-  .hero::before {
-    inset: 0; filter: none; opacity: 1; -webkit-mask-image: none; mask-image: none;
-    background:
-      radial-gradient(75% 38% at 50% 58%, rgba(255, 190, 110, .16), transparent 72%),
-      linear-gradient(to top, rgba(46, 8, 12, .6), transparent 30%),
-      linear-gradient(170deg, #4A0E14 0%, #6A1119 34%, #8E1219 66%, #B01418 100%); /* the same four reds as the desktop hero ground */
-  }
 }
