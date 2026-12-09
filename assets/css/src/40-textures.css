@@ -820,3 +820,22 @@ html[data-motion="paused"] .inside__row[aria-hidden="true"] { display: none; }
 
 /* PC only: the croissant and the cake slice doodles are removed from "On the counter tonight" */
 @media (min-width: 900px) { .dd--croissant, .dd--slice { display: none; } }
+
+/* v18: cake cards, proportions. The card had its padding twice (the generic shelf rule and the v17 stage margin), a near-square picture
+   box and roomy text, so on a phone each card was about 2.3 times taller than wide. One padding now, a shorter picture box and tighter text. */
+.page-cakes .shelves:not([data-view="list"]) .dcake { padding: 0; }
+.page-cakes .shelves:not([data-view="list"]) .dcake__stage { margin: 14px 14px 0; aspect-ratio: 100 / 84; }
+.page-cakes .shelves:not([data-view="list"]) .dcake__img { top: 3cqi; width: 78cqi; left: 11cqi; }
+.page-cakes .shelves:not([data-view="list"]) .dcake__contact { top: 69cqi; height: 14cqi; }
+.page-cakes .shelves:not([data-view="list"]) .dcake__label { padding: 12px clamp(14px, 1.5vw, 18px) 16px; gap: 6px; }
+.page-cakes .shelves:not([data-view="list"]) .dcake__desc { line-height: 1.45; }
+.page-cakes .shelves:not([data-view="list"]) .dcake__order { margin-top: 8px; min-height: var(--tap); height: var(--tap); padding-block: 0; }
+@media (max-width: 599.98px) {
+  .page-cakes .shelves:not([data-view="list"]) .dcake__stage { margin: 10px 10px 0; aspect-ratio: 100 / 80; }
+  .page-cakes .shelves:not([data-view="list"]) .dcake__img { top: 2cqi; width: 76cqi; left: 12cqi; }
+  .page-cakes .shelves:not([data-view="list"]) .dcake__contact { top: 66cqi; height: 13cqi; }
+  .page-cakes .shelves:not([data-view="list"]) .dcake__label { padding: 10px 11px 12px; gap: 4px; }
+  .page-cakes .shelves:not([data-view="list"]) .dcake__name { font-size: 1.0625rem; line-height: 1.15; }
+  .page-cakes .shelves:not([data-view="list"]) .dcake__desc { font-size: .78rem; line-height: 1.4; }
+  .page-cakes .shelves:not([data-view="list"]) .dcake__order { margin-top: 6px; }
+}

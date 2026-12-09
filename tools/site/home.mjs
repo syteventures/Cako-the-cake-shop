@@ -112,7 +112,7 @@ export default page({
     <svg class="dd dd--confetti" width="60" viewBox="0 0 100 60" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="5" fill="#F07AA0"/><path d="M40 8l8 8M48 8l-8 8" stroke="#3FB6E8" stroke-width="4"/><path d="M76 10l6 10-12 0z" fill="#FFC93C"/><path d="M22 44c4-6 8 6 12 0s8 6 12 0" stroke="#7ED36B" stroke-width="4"/><circle cx="72" cy="46" r="5" fill="#9B7BE8"/><path d="M92 30l-4 8" stroke="#E5233B" stroke-width="4"/></svg>
   </div>
     <div class="wrap">
-      ${head('counter', 'On the counter tonight', 'Eight counter favourites. Turn the stand, stop on one, and the order slip opens with that cake already chosen.')}
+      ${head('counter', 'On the counter tonight', 'Eight counter favourites. Swipe or turn through them, stop on one, and the order slip opens with that cake already chosen.')}
       ${turntable(FEATURED.map((s) => bySlug[s]), undefined, { autoplay: 0 }).replace(/<\/div>\s*$/, `<aside class="tt__note" aria-label="Visiting the counter">
           <p class="tt__note-eyebrow label">Tonight at the counter</p>
           <p class="tt__note-title">Walk in, point, take it home.</p>
