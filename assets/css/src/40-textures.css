@@ -728,10 +728,10 @@ html[data-motion="paused"] .inside__row[aria-hidden="true"] { display: none; }
 @media (max-width: 959.98px) {
   .sec.counter {
     background-image:
-      radial-gradient(60% 50% at 30% 0%, rgba(255, 200, 140, .08), transparent 70%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='120'%3E%3Cpath d='M12 120V46a30 30 0 0 1 60 0v74' fill='none' stroke='%23FFD58A' stroke-opacity='.05' stroke-width='2'/%3E%3C/svg%3E");
+      radial-gradient(60% 50% at 30% 0%, rgba(255, 200, 140, .12), transparent 70%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='120'%3E%3Cpath d='M12 120V46a30 30 0 0 1 60 0v74' fill='none' stroke='%23FFD58A' stroke-opacity='.1' stroke-width='2'/%3E%3C/svg%3E");
   }
-  .counter__doodles { opacity: .45; }
+  .counter__doodles { opacity: .6; }
 }
 
 /* ==========================================================================
@@ -774,3 +774,49 @@ html[data-motion="paused"] .inside__row[aria-hidden="true"] { display: none; }
   .top .top__logo img { display: block; width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 0 0 2px #FFF8F0, 0 0 0 3.5px rgba(242, 194, 122, .9); }
   .brand img { display: none; }
 }
+
+/* phones only: the pink bow sits a little lower on the navbar, and the hero eyebrow pill text is smaller */
+@media (max-width: 959.98px) {
+  .top__ribbon { bottom: -17px; }
+  .brand__bow { translate: -50% calc(-40% + 12px); }
+  .hero__kicker { font-size: 0.6875rem; line-height: 1.3; padding: 5px 10px 5px 9px; gap: 7px; }
+  .hero__kicker::before { width: 6px; height: 6px; box-shadow: 0 0 0 3px rgba(242, 194, 122, .2); }
+}
+
+/* phones: "Swipe to view more" hint under the occasion tags (the row only scrolls under 768px) */
+.occ__swipe { display: none; }
+@media (max-width: 767.98px) {
+  .occ__swipe { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 10px auto 0; color: var(--cream-2); font-weight: 500; letter-spacing: .02em; position: relative; z-index: 1; }
+  .occ__swipe-arrow { display: inline-block; color: var(--gold); }
+}
+@media (max-width: 767.98px) and (prefers-reduced-motion: no-preference) {
+  .occ__swipe-arrow { animation: occ-nudge 1.6s ease-in-out infinite; }
+}
+@keyframes occ-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+
+/* phones: "Have a cake in mind?" panel. One fixed-width column (so long text can never widen it and push the photo right),
+   the photo frame sits dead centre, and the copy can shrink to the column. Same layout on every phone width. */
+@media (max-width: 959.98px) {
+  .custom__panel { grid-template-columns: minmax(0, 1fr); padding: 28px 22px; overflow: hidden; }
+  .custom__window { justify-self: center; margin: var(--mat-offset) auto; width: calc(100% - 2 * var(--mat-offset)); max-width: 520px; }
+  .custom__copy { min-width: 0; width: 100%; }
+  .custom__copy * { max-width: 100%; overflow-wrap: anywhere; }
+}
+
+/* PC only: a short note fills the empty bottom-right of "On the counter tonight", under the order card */
+.tt__note { display: none; }
+@media (min-width: 900px) {
+  .tt.is-ready .tt__note {
+    display: block; grid-column: 8 / 13; grid-row: 1 / 3; align-self: end; justify-self: start; width: min(100%, 440px);
+    padding: 22px 0 6px 22px; border-left: 2px solid rgba(242, 194, 122, .55); color: var(--cream);
+  }
+  .tt__note-eyebrow { margin: 0 0 8px; color: var(--gold); }
+  .tt__note-title { margin: 0 0 10px; font-family: var(--f-display); font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem); line-height: 1.15; font-style: italic; color: var(--gold); }
+  .tt__note-text { margin: 0 0 16px; color: var(--cream-2); line-height: 1.55; max-width: 38ch; }
+  .tt__note-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .tt__note-chips li { padding: 6px 12px; border: 1px solid rgba(242, 194, 122, .45); border-radius: 999px; font-size: .875rem; font-weight: 500; color: var(--cream); background: rgba(255, 255, 255, .05); }
+}
+@media (min-width: 1200px) { .tt.is-ready .tt__note { grid-column: 9 / 13; } }
+
+/* PC only: the croissant and the cake slice doodles are removed from "On the counter tonight" */
+@media (min-width: 900px) { .dd--croissant, .dd--slice { display: none; } }
