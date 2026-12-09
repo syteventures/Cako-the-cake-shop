@@ -4847,6 +4847,13 @@ html[data-motion="paused"] .inside__row[aria-hidden="true"] { display: none; }
   .page-cakes .shelves:not([data-view="list"]) .dcake__order { margin-top: 6px; }
 }
 
+/* v34: phones: the ribbon sits 12px lower than the navbar's edge (v33), which left a gap of bare page between them. The navbar's own
+   background now continues down under the ribbon (same colour, it inherits), so the two read as one piece. It moves, hides and
+   changes colour with the navbar because it is part of it. */
+@media (max-width: 959.98px) {
+  .top::before { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 12px; background: inherit; pointer-events: none; }
+}
+
 /* ==== src/90-motion.css ==== */
 /* ---------------------------------------------------------------- motion support (motion.js; brief section 13) */
 html.lenis, html.lenis body { height: auto; }
