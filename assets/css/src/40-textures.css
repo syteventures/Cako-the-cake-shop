@@ -846,3 +846,30 @@ html[data-motion="paused"] .inside__row[aria-hidden="true"] { display: none; }
 @media (max-width: 959.98px) {
   .top::before { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 12px; background: inherit; pointer-events: none; }
 }
+
+/* Cakes page, phones and tablets: every filter chip is visible at once (no sideways swiping).
+   The chips wrap onto a second row and are a little more compact so the sticky bar stays short. */
+@media (max-width: 1099.98px) {
+  .filterbar__in { align-items: flex-start; }
+  .filterbar__chips { flex-wrap: wrap; overflow: visible; gap: 6px; -webkit-mask-image: none; mask-image: none; }
+  .filterbar__chips::after { display: none; }
+  .filterbar__chips .chip { min-height: 38px; padding: 0 12px; gap: 6px; font-size: 0.875rem; }
+  .filterbar__chips .chip__n { font-size: 0.8125rem; }
+  .filterbar__view { align-self: flex-start; margin-top: -2px; }
+}
+
+/* ---- phone menu: a fine white double frame and soft white polka dots; calm, nothing busy ---- */
+.menu {
+  background-image:
+    radial-gradient(70% 38% at 50% 0%, rgba(255, 255, 255, .1), transparent 72%),
+    radial-gradient(rgba(255, 255, 255, .13) 1.6px, transparent 2px);
+  background-size: 100% 100%, 26px 26px;
+}
+.menu::before, .menu::after { content: ""; position: absolute; z-index: 0; pointer-events: none; border-radius: 26px; }
+.menu::before { inset: 5px; border: 1px solid rgba(255, 255, 255, .34); }
+.menu::after { inset: 10px; border: 1px dashed rgba(255, 255, 255, .2); }
+.menu > * { position: relative; z-index: 1; }
+.menu__nav li + li { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .38), transparent) center top / 120px 1px no-repeat; }
+.menu__nav a[aria-current="page"] { text-decoration-color: #fff; text-decoration-thickness: 2px; }
+.menu__foot { padding-top: 40px; }
+@media (forced-colors: active) { .menu::before, .menu::after { display: none; } }
