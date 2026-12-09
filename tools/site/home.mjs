@@ -113,7 +113,12 @@ export default page({
   </div>
     <div class="wrap">
       ${head('counter', 'On the counter tonight', 'Eight counter favourites. Turn the stand, stop on one, and the order slip opens with that cake already chosen.')}
-      ${turntable(FEATURED.map((s) => bySlug[s]), undefined, { autoplay: 0 })}
+      ${turntable(FEATURED.map((s) => bySlug[s]), undefined, { autoplay: 0 }).replace(/<\/div>\s*$/, `<aside class="tt__note" aria-label="Visiting the counter">
+          <p class="tt__note-eyebrow label">Tonight at the counter</p>
+          <p class="tt__note-title">Walk in, point, take it home.</p>
+          <p class="tt__note-text">These eight are on the stand right now. Come by before midnight, pick the one you like and carry it home fresh. Want it delivered? Send your address on WhatsApp and we’ll confirm.</p>
+          <ul class="tt__note-chips" role="list"><li>Open till 12</li><li>100% vegetarian</li><li>Home delivery</li></ul>
+        </aside></div>`)}
       <div class="counter__foot">
         <a class="link" href="cakes.html">See all 22 cakes</a>
         <p class="small" data-assumed>Prices depend on the cake, the size and the design. WhatsApp us what you need and we’ll send you today’s price.</p>
@@ -203,6 +208,7 @@ export default page({
         </li>`).join('\n        ')}
       </ul>
     </div>
+    <p class="wrap occ__swipe small" aria-hidden="true">Swipe to view more <span class="occ__swipe-arrow">&rarr;</span></p>
   </section>
 
   ${midnightSection}
