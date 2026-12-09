@@ -536,7 +536,9 @@
     }
     stage.addEventListener('pointerup', release);
     stage.addEventListener('pointercancel', release);
-    stage.addEventListener('lostpointercapture', function (e) { if (drag.on) release(e); });
+    /* On touch the browser first captures the pointer on the cake under the finger; taking it over for the stage fires a
+       lostpointercapture from that cake. Only the stage losing it (a real hand-off) may end the drag, or every slow swipe stops dead. */
+    stage.addEventListener('lostpointercapture', function (e) { if (drag.on && e.target === stage) release(e); });
     stage.addEventListener('dragstart', function (e) { e.preventDefault(); });
     stage.addEventListener('click', function (e) { if (drag.just) { e.preventDefault(); e.stopPropagation(); } }, true);
 

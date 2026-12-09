@@ -1882,6 +1882,29 @@ button.tt__cake {
   box-shadow: inset 0 0 0 1px rgba(226, 190, 120, .7), inset 0 -3px 10px rgba(46, 8, 12, 0.28);
 }
 
+/* ---------------------------------------------------------------- phones: the cakes are a row you swipe
+   (the script leaves the scroll-snap row standing under 700 px). The row bleeds to both screen edges, the next cake peeks in
+   from the right as the hint, and each cake snaps to the left margin with its own caption, prices and order link. */
+@media (max-width: 699.98px) {
+  .tt:not(.is-ready) .tt__list {
+    margin-inline: calc(50% - 50vw); padding: 6px var(--gutter, 16px) 22px;
+    grid-auto-columns: min(74vw, 300px); gap: 14px;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter, 16px);
+    -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; scrollbar-width: none;
+  }
+  .tt:not(.is-ready) .tt__list::-webkit-scrollbar { display: none; }
+  .tt:not(.is-ready) .tt__item {
+    scroll-snap-align: start; scroll-snap-stop: always; display: flex; padding: 12px 12px 8px; border-radius: 20px;
+    background: linear-gradient(180deg, rgba(255, 236, 220, .09), rgba(30, 3, 7, .28)); border: 1px solid var(--_gold-hair);
+    box-shadow: 0 16px 28px -18px rgba(20, 3, 6, .7), inset 0 1px 0 rgba(255, 236, 220, .12);
+  }
+  .tt:not(.is-ready) .tt__fig { display: flex; flex-direction: column; width: 100%; }
+  .tt:not(.is-ready) .tt__cake { margin-bottom: 10px; }
+  .tt:not(.is-ready) .tt__order { min-height: 44px; }
+  .tt:not(.is-ready) .tt__cap { flex: 1 1 auto; align-content: start; }
+  .tt:not(.is-ready) .tt__order { align-self: end; }
+}
+
 /* ==== src/10-home.css ==== */
 /* ---------------------------------------------------------------- home (brief section 9) */
 
@@ -3879,6 +3902,108 @@ html[data-motion=paused] .page-cakes .ccta__shelf .tw { animation-play-state: pa
 .gal__nav--next { right: max(10px, 2vw); }
 .gal__close { top: max(10px, 2vh); right: max(10px, 2vw); }
 
+
+/* ==========================================================================================================
+   Gallery backgrounds (the page was plain: flat red, flat red). Every layer is CSS or a tiny inline SVG, decorative only
+   (pointer-events none, behind the content), and static: nothing here moves, so Pause motion and reduced motion need no case.
+   hero   : the lit arch wall: arch wallpaper, a spotlight and fairy-light bokeh, LED-bulb arches around the film, a piped scallop edge
+   photos : a party-corner garland of bunting, sparkles and confetti, warm glows down the long page, arch wallpaper at the sides,
+            a glass panel for the filters, and a pearl-piped fade into the footer
+   ========================================================================================================== */
+
+/* ---- hero: "Inside Cako" ---- */
+.ghero {
+  --spot-x: 50%; --spot-y: 76%; --spot-w: 90%; --spot-h: 40%;
+}
+.ghero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    /* fairy-light bokeh */
+    radial-gradient(circle 30px at 9% 16%, rgba(255, 214, 150, .26), transparent),
+    radial-gradient(circle 18px at 21% 8%, rgba(255, 226, 168, .30), transparent),
+    radial-gradient(circle 44px at 47% 14%, rgba(255, 190, 120, .16), transparent),
+    radial-gradient(circle 22px at 58% 30%, rgba(255, 226, 168, .20), transparent),
+    radial-gradient(circle 36px at 93% 12%, rgba(255, 170, 190, .22), transparent),
+    radial-gradient(circle 16px at 6% 60%, rgba(255, 226, 168, .24), transparent),
+    radial-gradient(circle 26px at 30% 90%, rgba(255, 190, 120, .20), transparent),
+    radial-gradient(circle 20px at 96% 58%, rgba(255, 226, 168, .22), transparent),
+    /* the spotlight on the film */
+    radial-gradient(var(--spot-w) var(--spot-h) at var(--spot-x) var(--spot-y), rgba(255, 196, 120, .34), transparent 72%),
+    /* the corners fall into shadow */
+    radial-gradient(130% 100% at 50% 42%, transparent 52%, rgba(70, 6, 12, .5) 100%),
+    /* arch wallpaper */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='168'%3E%3Cpath d='M14 168V64a46 46 0 0 1 92 0v104' fill='none' stroke='%23FFD58A' stroke-opacity='.14' stroke-width='2'/%3E%3Cpath d='M30 168V66a30 30 0 0 1 60 0v102' fill='none' stroke='%23FFD58A' stroke-opacity='.07' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-size: auto, auto, auto, auto, auto, auto, auto, auto, 100% 100%, 100% 100%, 120px 168px;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 50% 0;
+}
+/* piped scallop where the hero meets the photos: the photo ground rises in half-rounds with a gold piping line */
+.ghero::after {
+  content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 16px; pointer-events: none;
+  background: radial-gradient(circle at 50% 100%, var(--night-2) 0 13px, rgba(242, 194, 122, .65) 13.5px 15px, transparent 15.5px) 0 0 / 30px 16px repeat-x;
+}
+/* LED-bulb arches around the film: the pseudo-element takes the film's grid cell, so it stays centred on it at every width */
+.ghero__grid { position: relative; }
+.ghero__grid::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none; grid-column: 1; grid-row: 2; justify-self: center; align-self: center;
+  width: min(109.52%, 460px); aspect-ratio: 460 / 673; translate: 0 -1.49%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 460 673' fill='none' stroke-linecap='round'%3E%3Cpath d='M11 673V230.0A219.0 219.0 0 0 1 449 230.0V673' stroke='%23F2C27A' stroke-width='1.2' stroke-opacity='0.4'/%3E%3Cpath d='M5 673V230.0A225.0 225.0 0 0 1 455 230.0V673' stroke='%23FFB547' stroke-width='11' stroke-opacity='.16' stroke-dasharray='0 13'/%3E%3Cpath d='M5 673V230.0A225.0 225.0 0 0 1 455 230.0V673' stroke='%23FFE2A8' stroke-width='4.6' stroke-opacity='.95' stroke-dasharray='0 13'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+@media (min-width: 600px) {
+  .ghero__grid::before {
+    width: min(124.76%, 524px); aspect-ratio: 524 / 705; translate: 0 -3.69%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 524 705' fill='none' stroke-linecap='round'%3E%3Cpath d='M34 705V262.0A228.0 228.0 0 0 1 490 262.0V705' stroke='%23F2C27A' stroke-width='1.6' stroke-opacity='0.5'/%3E%3Cpath d='M18 705V262.0A244.0 244.0 0 0 1 506 262.0V705' stroke='%23F2C27A' stroke-width='1' stroke-opacity='0.3'/%3E%3Cpath d='M6 705V262.0A256.0 256.0 0 0 1 518 262.0V705' stroke='%23FFB547' stroke-width='11' stroke-opacity='.16' stroke-dasharray='0 13'/%3E%3Cpath d='M6 705V262.0A256.0 256.0 0 0 1 518 262.0V705' stroke='%23FFE2A8' stroke-width='4.6' stroke-opacity='.95' stroke-dasharray='0 13'/%3E%3C/svg%3E");
+  }
+}
+@media (min-width: 900px) {
+  .ghero { --spot-x: 76%; --spot-y: 50%; --spot-w: 46%; --spot-h: 70%; }
+  .ghero__grid::before { grid-column: 2; grid-row: 1; }
+}
+
+/* ---- photos: the party corner ---- */
+.gal {
+  isolation: isolate;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cpath transform='translate(34 40) scale(0.9)' d='M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0Z' fill='%23FFE2A8' fill-opacity='0.3'/%3E%3Cpath transform='translate(220 70) scale(0.6)' d='M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0Z' fill='%23F9E4E8' fill-opacity='0.28'/%3E%3Cpath transform='translate(130 150) scale(1.1)' d='M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0Z' fill='%23FFD58A' fill-opacity='0.24'/%3E%3Cpath transform='translate(274 214) scale(0.8)' d='M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0Z' fill='%23FFFFFF' fill-opacity='0.24'/%3E%3Cpath transform='translate(60 250) scale(0.6)' d='M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0Z' fill='%23F2A3B6' fill-opacity='0.3'/%3E%3Cpath transform='translate(180 286) scale(0.5)' d='M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0Z' fill='%23FFE2A8' fill-opacity='0.26'/%3E%3Cg stroke-linecap='round' stroke-width='3.5' opacity='.2'%3E%3Cpath d='M98 36l7 4' stroke='%23F2A3B6'/%3E%3Cpath d='M262 128l-3 8' stroke='%23F2C27A'/%3E%3Cpath d='M20 150l8-3' stroke='%23F9E4E8'/%3E%3Cpath d='M206 214l6 5' stroke='%23FFFFFF'/%3E%3Cpath d='M120 262l-5 7' stroke='%23F2C27A'/%3E%3Cpath d='M300 30l4 7' stroke='%23F9E4E8'/%3E%3C/g%3E%3Cg fill='%23FFE2A8' fill-opacity='.28'%3E%3Ccircle cx='170' cy='20' r='1.8'/%3E%3Ccircle cx='80' cy='110' r='1.6'/%3E%3Ccircle cx='300' cy='170' r='1.8'/%3E%3Ccircle cx='36' cy='196' r='1.5'/%3E%3Ccircle cx='236' cy='262' r='1.7'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(520px 560px at 0% 420px, rgba(255, 170, 100, .17), transparent 70%),
+    radial-gradient(520px 560px at 100% 1050px, rgba(255, 140, 170, .15), transparent 70%),
+    linear-gradient(90deg, rgba(142, 18, 25, .55), rgba(142, 18, 25, .93) 24%, rgba(142, 18, 25, .93) 76%, rgba(142, 18, 25, .55)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='168'%3E%3Cpath d='M14 168V64a46 46 0 0 1 92 0v104' fill='none' stroke='%23FFD58A' stroke-opacity='.14' stroke-width='2'/%3E%3Cpath d='M30 168V66a30 30 0 0 1 60 0v102' fill='none' stroke='%23FFD58A' stroke-opacity='.07' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-size: 320px 320px, 100% 1400px, 100% 1400px, 100% 100%, 120px 168px;
+  background-repeat: repeat, repeat-y, repeat-y, no-repeat, repeat;
+  padding-top: calc(var(--section) + 28px); padding-bottom: calc(var(--section) * .8);
+}
+/* the bunting hangs from the scallop */
+.gal::before {
+  content: ""; position: absolute; z-index: -1; top: 0; left: 0; right: 0; height: 58px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='56' viewBox='0 0 240 56'%3E%3Cpath d='M-2 4Q120 28 242 4' fill='none' stroke='%23F2C27A' stroke-opacity='.85' stroke-width='1.6'/%3E%3Cpath d='M16 8.25H44L30 43.25Z' fill='%23F9E4E8' fill-opacity='.92'/%3E%3Cpath d='M16 8.25H44L30 43.25Z' fill='none' stroke='%23FFFFFF' stroke-opacity='.25' stroke-width='1'/%3E%3Cpath d='M76 14.25H104L90 49.25Z' fill='%23F2C27A' fill-opacity='.92'/%3E%3Cpath d='M76 14.25H104L90 49.25Z' fill='none' stroke='%23FFFFFF' stroke-opacity='.25' stroke-width='1'/%3E%3Cpath d='M136 14.25H164L150 49.25Z' fill='%23FFF8F0' fill-opacity='.92'/%3E%3Cpath d='M136 14.25H164L150 49.25Z' fill='none' stroke='%23FFFFFF' stroke-opacity='.25' stroke-width='1'/%3E%3Cpath d='M196 8.25H224L210 43.25Z' fill='%23E27A94' fill-opacity='.92'/%3E%3Cpath d='M196 8.25H224L210 43.25Z' fill='none' stroke='%23FFFFFF' stroke-opacity='.25' stroke-width='1'/%3E%3C/svg%3E") 50% 0 / 180px 42px repeat-x;
+  filter: drop-shadow(0 6px 5px rgba(40, 4, 8, .4));
+}
+/* the footer's end of the page: a darkening fade with a row of piped pearls, like the board of a cake */
+.gal::after {
+  content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: clamp(110px, 14vw, 180px); pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, #FFFFFF 0 2px, #EBD8C4 3.5px, rgba(200, 160, 120, .5) 5px, transparent 5.6px) 0 calc(100% - 22px) / 18px 18px repeat-x,
+    linear-gradient(180deg, transparent, rgba(94, 11, 17, .85));
+}
+
+/* the filters sit on a smoked-glass shelf */
+.gal__chips {
+  width: fit-content; max-width: 100%; padding: 12px 14px; border-radius: 26px;
+  background: linear-gradient(180deg, rgba(94, 11, 17, .62), rgba(94, 11, 17, .4));
+  border: 1px solid var(--gold-hair);
+  box-shadow: inset 0 1px 0 rgba(255, 236, 220, .12), 0 18px 34px -24px rgba(20, 2, 5, .9);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+@media (max-width: 599.98px) {
+  .gal { background-size: 240px 240px, 100% 1100px, 100% 1100px, 100% 100%, 96px 134px; padding-top: calc(var(--section) + 20px); }
+  .gal::before { background-size: 150px 35px; height: 48px; }
+  .gal__chips { gap: 8px; padding: 10px 12px; border-radius: 22px; }
+}
+@media (forced-colors: active) {
+  .ghero::before, .ghero::after, .ghero__grid::before, .gal::before, .gal::after { display: none; }
+  .gal { background-image: none; }
+}
+
 /* ==== src/40-textures.css ==== */
 /* ==========================================================================
    Section textures: one edible edge and one background pattern per section, so no two read alike.
@@ -4702,6 +4827,25 @@ html[data-motion="paused"] .inside__row[aria-hidden="true"] { display: none; }
 
 /* PC only: the croissant and the cake slice doodles are removed from "On the counter tonight" */
 @media (min-width: 900px) { .dd--croissant, .dd--slice { display: none; } }
+
+/* v18: cake cards, proportions. The card had its padding twice (the generic shelf rule and the v17 stage margin), a near-square picture
+   box and roomy text, so on a phone each card was about 2.3 times taller than wide. One padding now, a shorter picture box and tighter text. */
+.page-cakes .shelves:not([data-view="list"]) .dcake { padding: 0; }
+.page-cakes .shelves:not([data-view="list"]) .dcake__stage { margin: 14px 14px 0; aspect-ratio: 100 / 84; }
+.page-cakes .shelves:not([data-view="list"]) .dcake__img { top: 3cqi; width: 78cqi; left: 11cqi; }
+.page-cakes .shelves:not([data-view="list"]) .dcake__contact { top: 69cqi; height: 14cqi; }
+.page-cakes .shelves:not([data-view="list"]) .dcake__label { padding: 12px clamp(14px, 1.5vw, 18px) 16px; gap: 6px; }
+.page-cakes .shelves:not([data-view="list"]) .dcake__desc { line-height: 1.45; }
+.page-cakes .shelves:not([data-view="list"]) .dcake__order { margin-top: 8px; min-height: var(--tap); height: var(--tap); padding-block: 0; }
+@media (max-width: 599.98px) {
+  .page-cakes .shelves:not([data-view="list"]) .dcake__stage { margin: 10px 10px 0; aspect-ratio: 100 / 80; }
+  .page-cakes .shelves:not([data-view="list"]) .dcake__img { top: 2cqi; width: 76cqi; left: 12cqi; }
+  .page-cakes .shelves:not([data-view="list"]) .dcake__contact { top: 66cqi; height: 13cqi; }
+  .page-cakes .shelves:not([data-view="list"]) .dcake__label { padding: 10px 11px 12px; gap: 4px; }
+  .page-cakes .shelves:not([data-view="list"]) .dcake__name { font-size: 1.0625rem; line-height: 1.15; }
+  .page-cakes .shelves:not([data-view="list"]) .dcake__desc { font-size: .78rem; line-height: 1.4; }
+  .page-cakes .shelves:not([data-view="list"]) .dcake__order { margin-top: 6px; }
+}
 
 /* ==== src/90-motion.css ==== */
 /* ---------------------------------------------------------------- motion support (motion.js; brief section 13) */
