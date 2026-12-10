@@ -25,7 +25,7 @@ export function page({ file, title, description, body, jsonld = '', preload = ''
 <head>
 <meta charset="utf-8">
 <script>(function(d){d.classList.add('js');try{if(localStorage.getItem('cako-motion')==='paused')d.setAttribute('data-motion','paused')}catch(e){}})(document.documentElement)</script>
-<script>(function(d){try{var off=localStorage.getItem('cako-motion')==='paused'||matchMedia('(prefers-reduced-motion: reduce)').matches;if(off)return;d.classList.add('has-pre')}catch(e){}})(document.documentElement)</script>
+<script>(function(d){try{var off=localStorage.getItem('cako-motion')==='paused'||matchMedia('(prefers-reduced-motion: reduce)').matches;if(off)return;var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0],t=n?n.type:'navigate',inside=false;try{inside=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}if(t==='reload'||/[?&]preloader/.test(location.search)||(t==='navigate'&&!inside))d.classList.add('has-pre')}catch(e){}})(document.documentElement)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${title}</title>
 <meta name="description" content="${description}">
@@ -138,10 +138,11 @@ ${body}
   <a class="actionbar__btn" href="${DIRECTIONS}" target="_blank" rel="noopener">${icon('i-navigation')}<span>Directions</span></a>
 </nav>
 <script>(function(){var d=document.documentElement,el=document.getElementById('pre');if(!el)return;if(!d.classList.contains('has-pre')){el.parentNode.removeChild(el);return}
-var bar=el.querySelector('.pre__fill'),num=el.querySelector('.pre__num'),t0=performance.now(),MIN=2300,MAX=8000,loaded=document.readyState==='complete',p=0,done=false;
+var bar=el.querySelector('.pre__fill'),num=el.querySelector('.pre__num'),t0=performance.now(),MIN=1300,MAX=6000,loaded=document.readyState==='complete',p=0,done=false;
 addEventListener('load',function(){loaded=true});
-function out(){el.classList.add('pre--out');d.classList.remove('has-pre');d.classList.add('pre-leaving');setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);d.classList.remove('pre-leaving')},1100)}
-function tick(now){var t=now-t0,x=Math.min(t/MIN,1),target=(1-Math.pow(1-x,2))*.95;if((loaded&&t>=MIN)||t>=MAX)target=1;p+=(target-p)*.14;if(target===1&&p>.994)p=1;bar.style.setProperty('--p',p);num.textContent=Math.round(p*100);if(p>=1&&!done){done=true;setTimeout(out,250);return}requestAnimationFrame(tick)}
+function out(){el.classList.add('pre--out');d.classList.remove('has-pre');d.classList.add('pre-leaving');setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);d.classList.remove('pre-leaving')},850)}
+var last=t0;
+function tick(now){var dt=Math.min(now-last,100),t=now-t0,x=Math.min(t/MIN,1),target=(1-Math.pow(1-x,2))*.95;last=now;if((loaded&&t>=MIN)||t>=MAX)target=1;p+=(target-p)*(1-Math.exp(-dt/110));if(target===1&&p>.994)p=1;bar.style.setProperty('--p',p);num.textContent=Math.round(p*100);if(p>=1&&!done){done=true;setTimeout(out,120);return}requestAnimationFrame(tick)}
 requestAnimationFrame(tick)})()</script>
 <script type="module" src="/src/entries/${parts.includes('home') ? 'home' : parts.includes('gallery') ? 'gallery' : parts.includes('midnight') ? 'visit' : 'base'}.js"></script>
 </body>
