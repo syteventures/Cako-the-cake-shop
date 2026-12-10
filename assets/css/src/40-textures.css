@@ -947,3 +947,32 @@ html[data-motion="paused"] .inside__row[aria-hidden="true"] { display: none; }
 
 /* Hero headline "Bringing sweetness / to every occasion." is longer than the old one, so it is set a little smaller and may use the full column */
 .hero__display { max-width: none; font-size: clamp(2rem, 0.4rem + 9.6vw, 4rem); }
+
+/* v35: phones: the "Have a cake in mind?" WhatsApp button was clipped on the right. Its label cannot wrap, so it kept a fixed width of about 311px,
+   which stretched the whole text column wider than a small phone's panel. Now the column is exactly the panel's width on every phone,
+   and the button fills it, sits in the centre, and wraps its label onto two lines on the narrowest screens instead of running off the edge. */
+@media (max-width: 959.98px) {
+  .custom__copy { grid-template-columns: minmax(0, 1fr); }
+  .custom__copy .btn {
+    justify-self: start; width: 100%; max-width: 420px; height: auto; min-height: 52px; padding: 12px 18px;
+    justify-content: center; text-align: center; white-space: normal; line-height: 1.25; overflow-wrap: normal;
+  }
+  .custom__copy .btn span { min-width: 0; }
+}
+@media (max-width: 359.98px) { .custom__copy .btn { padding-inline: 14px; font-size: .9375rem; } }
+
+
+/* v36: hero. (1) The headline was capped at 64px on every screen wider than a phone, so on a laptop or a desktop it filled only about half of its column.
+   It now grows gently with the screen (5.6vw, between 64px and 112px) so the longest line, "Bringing sweetness", fills about 75% of its column in the real Playfair font. Phones keep their size: it
+   already spans the screen there. (2) The dome behind the cake was sized from the stand's column, but the cake itself is sized from the screen's HEIGHT too
+   (70svh), so on a short laptop window the cake shrank and the dome stayed huge around it. The dome is now sized from the cake (10% wider than it) and a
+   little taller than wide, with its three thin arches redrawn to match. Phones (under 600px) keep the dome they had. */
+@media (min-width: 600px) and (max-width: 959.98px) { .hero__display { font-size: clamp(4rem, 8.4vw, 5.25rem); } }
+@media (min-width: 960px) { .hero__display { font-size: clamp(4rem, 5.6vw, 7rem); } }
+@media (min-width: 600px) {
+  .hero__stage::after {
+    width: min(104%, 540px, calc(min(100%, 420px) * 1.1)); aspect-ratio: 92 / 100;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 368 400' fill='none' stroke='%23F2C27A' stroke-linecap='round'%3E%3Cpath d='M10 400V184a174 174 0 0 1 348 0v216' stroke-opacity='.34' stroke-width='2'/%3E%3Cpath d='M44 400V184a140 140 0 0 1 280 0v216' stroke-opacity='.22' stroke-width='2'/%3E%3Cpath d='M78 400V184a106 106 0 0 1 212 0v216' stroke-opacity='.13' stroke-width='2'/%3E%3C/svg%3E"); background-size: 100% 100%; background-position: center bottom;
+  }
+}
+@media (min-width: 960px) { .hero__stage::after { width: min(100%, 560px, calc(min(100%, 620px, 70svh) * 1.1)); } }
