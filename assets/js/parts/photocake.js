@@ -3,8 +3,6 @@
    - the idle spin: CSS keyframes that run on the compositor, switched on with .is-live (never under reduced motion, Save-Data
      or html.low-power, which motion.js sets);
    - drag or swipe to turn, with inertia (pointer events; touch-action: pan-y keeps the page scrolling on phones);
-   - the scroll "explode": as the cake scrolls away the tiers lift off the stand, the camera rises and the spin speeds up
-     (ScrollTrigger when it is loaded, otherwise one passive scroll listener); it reverses on the way back;
    - rest: it pauses off screen, in a hidden tab and with the site's pause control (CakoParts.*.pause / play);
    - "Facing you": a bubbling cako:facing event { slug, name, index } when another bottom-tier cake turns to the front (4 Hz);
    - candles that burn from 11 am to 11:59 pm Pune time and go out at 12 with one wisp of smoke.
@@ -158,34 +156,13 @@
     });
     ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (t) { root.addEventListener(t, end); });
 
-    /* scroll: 0 while the cake sits in view, 1 as it leaves the top of the screen */
-    function scroll() {
-      var set = function (p) { if (!still) { s.pt = p; kick(); } };
-      var ST = W.ScrollTrigger;
-      if (W.gsap && ST) {
-        W.gsap.registerPlugin(ST);
-        ST.create({ trigger: root, start: 'clamp(center 60%)', end: 'bottom top', onUpdate: function (st) { set(st.progress); } });
-        return;
-      }
-      var top = 0, h = 0;
-      var measure = function () { var r = root.getBoundingClientRect(); top = r.top + W.pageYOffset; h = r.height; };
-      var onScroll = function () {
-        var a = Math.max(0, top + h / 2 - W.innerHeight * 0.6), b = top + h;
-        set(b > a ? Math.min(1, Math.max(0, (W.pageYOffset - a) / (b - a))) : 0);
-      };
-      W.addEventListener('scroll', onScroll, { passive: true });
-      W.addEventListener('resize', function () { measure(); onScroll(); });
-      measure(); onScroll();
-    }
-
     size();
     if (W.ResizeObserver) new ResizeObserver(size).observe(root);
     if (!still) {
       root.classList.add('is-live');
       s.anims = spins.map(function (el) { return el.getAnimations ? el.getAnimations()[0] : null; });
       s.v = 0.1 * dir; // it arrives with a flick and settles into the idle spin
-      // the scroll "explode" is for PC only: on phones (under 960px) the cake stays the same when you scroll
-      if (!(W.matchMedia && W.matchMedia('(max-width: 959.98px)').matches)) scroll();
+      // no scroll animation: the tiers stay put on the stand when the page scrolls
       if (mq && mq.addEventListener) mq.addEventListener('change', function (e) { if (e.matches) rest(); });
     } else {
       root.classList.add('is-still');
