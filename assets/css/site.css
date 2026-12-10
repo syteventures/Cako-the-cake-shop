@@ -554,6 +554,7 @@ a:hover { text-decoration-thickness: 2px; }
 .is-closed .live__dot { background: var(--smoke); box-shadow: none; }
 .is-closed [data-ground^="night"] .live { color: var(--cream-2); }
 .live strong { font-weight: 700; white-space: nowrap; }
+.live__clock { display: inline-block; width: 1em; height: 1em; margin-right: .3em; vertical-align: -.14em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* chips and segmented controls */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -5081,6 +5082,80 @@ html[data-motion="paused"] .inside__row[aria-hidden="true"] { display: none; }
   }
 }
 @media (min-width: 960px) { .hero__stage::after { width: min(80%, 448px, calc(min(100%, 620px, 70svh) * .88)); } }
+
+/* ==== src/45-locked-view.css ==== */
+/* Locked first screen on laptops and PCs (mouse + at least 1024 px wide; phones and tablets keep their own layout).
+   The header, hero and ticker are drawn exactly as on a 1920 px wide screen, then scaled to the real width with zoom,
+   so every laptop and monitor shows the same picture, only bigger or smaller.
+   --s is the scale (real width / 1920). Inside the scaled parts, every size that would normally follow the screen
+   width (vw, svh, clamp tokens) is fixed at its 1920 value. Reference: 1920 x 928 browser window. */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  :root { --s: tan(atan2(100vw, 1920px)); }
+
+  .top, .ticker, .wa-fab { zoom: var(--s); }
+  /* hero heights are fixed too, so a taller window shows the same picture and the next section starts below the ticker */
+  .hero { zoom: calc(var(--s) * .84); }
+
+  /* 1920 values of the width-based tokens */
+  .top, .hero, .ticker {
+    --fs-display-xxl: 13rem; --fs-display-xl: 6.5rem; --fs-display-l: 5.25rem; --fs-h2: 3.75rem; --fs-h3: 2.375rem;
+    --fs-quote: 2.25rem; --fs-name: 1.75rem; --fs-lede: 1.375rem; --fs-ticker: 1.5rem; --fs-body: 1.125rem;
+    --fs-small: 0.9375rem; --fs-eyebrow: 0.9375rem; --section: 9.5rem; --section-tight: 6rem;
+    --gutter: 4rem; --gap: 1.5rem; --top-h: 4.5rem;
+  }
+  .top__bar { gap: 0 40px; }
+  .nav .nav__side { gap: 22px; }
+
+  .hero { --hero-right-shift: 80px; --hero-meta-right: 56px; padding-top: 247px; min-height: 928px; }
+  .hero__grid { min-height: 752px; }
+  .hero__mark { font-size: 480px; }
+  .hero__display { font-size: 107.52px; }
+  .hero__cake { width: min(100%, 620px); }
+  .hero__stage::after { width: min(80%, 448px, 545.6px); }
+  .hero__kicker { font-size: 1.25rem; }
+  .hero__lede { font-size: 1.25rem; }
+  .hero__live { font-size: 1.3rem; }
+  .hero__note { font-size: 1.25rem; }
+  .hero__panel .hero__facts li, .hero__panel .hero__facts li:nth-child(n) { padding: 22px 28px; }
+  .hero__panel .hero__status, .hero__panel .hero__note { padding: 16px 28px; }
+  .hero__facts b { font-size: 3.4rem; }
+  .hero__facts span { font-size: 1.12rem; }
+}
+
+/* ==== src/46-wa-fab.css ==== */
+/* Floating WhatsApp button, bottom right on every page (markup in tools/site/shell.mjs).
+   WhatsApp green as a lit orb with a thin gold ring (the site's gold), a soft shadow under it,
+   a slow float and a glow that breathes out every few seconds. Sits under the preloader and the phone menu. */
+.wa-fab {
+  position: fixed; right: max(22px, calc(env(safe-area-inset-right) + 16px)); bottom: max(22px, calc(env(safe-area-inset-bottom) + 16px));
+  z-index: var(--z-bar); display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%;
+  color: #FFFFFF; text-decoration: none; isolation: isolate;
+  background: radial-gradient(circle at 32% 26%, #7DF0AC 0%, #2BD86C 38%, #1AAE55 72%, #0E7F3D 100%);
+  box-shadow:
+    0 0 0 2px rgb(242 194 122 / .95),          /* gold ring */
+    0 0 0 7px rgb(242 194 122 / .16),          /* soft outer halo */
+    inset 0 2px 3px rgb(255 255 255 / .5),     /* top shine */
+    inset 0 -6px 10px rgb(0 0 0 / .22),        /* bottom depth */
+    0 22px 34px -14px rgb(0 0 0 / .7),         /* shadow on the page below */
+    0 6px 14px -4px rgb(14 127 61 / .55);      /* green bounce light */
+  animation: wa-float 4s ease-in-out infinite;
+  transition: scale .25s var(--ease-out, ease);
+}
+/* glow that breathes out from behind the orb */
+.wa-fab::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: rgb(37 211 102 / .55); animation: wa-glow 3.2s ease-out infinite;
+}
+.wa-fab .icon { width: 33px; height: 33px; fill: currentColor; filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / .3)); }
+.wa-fab:hover { animation-play-state: paused; scale: 1.07; }
+.wa-fab:active { scale: .97; }
+.wa-fab:focus-visible { outline: 3px solid #FFD596; outline-offset: 5px; }
+
+@keyframes wa-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+@keyframes wa-glow { 0% { opacity: .7; scale: 1; } 70%, 100% { opacity: 0; scale: 1.55; } }
+
+@media (max-width: 599.98px) { .wa-fab { width: 58px; height: 58px; } .wa-fab .icon { width: 30px; height: 30px; } }
+@media (prefers-reduced-motion: reduce) { .wa-fab, .wa-fab::before { animation: none; } .wa-fab::before { opacity: 0; } }
 
 /* ==== src/90-motion.css ==== */
 /* ---------------------------------------------------------------- motion support (motion.js; brief section 13) */

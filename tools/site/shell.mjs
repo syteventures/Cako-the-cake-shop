@@ -132,6 +132,7 @@ ${body}
     <div class="foot__legal"><p>© ${new Date().getFullYear()} Cako Cake · Bibvewadi, Pune</p><div class="foot__tools"><a class="link" href="#main">Back to top</a><button class="motion-link" type="button" aria-pressed="false" data-motion-toggle><span data-motion-label>Pause motion</span></button></div></div>
   </div>
 </footer>
+<a class="wa-fab" href="${WA_ORDER}" target="_blank" rel="noopener" aria-label="Order on WhatsApp">${icon('b-whatsapp', 1)}</a>
 <nav class="actionbar" aria-label="Quick actions">
   <a class="actionbar__btn actionbar__btn--wa" href="${WA_ORDER}" target="_blank" rel="noopener">${icon('b-whatsapp', 1)}<span>WhatsApp</span></a>
   <a class="actionbar__btn" href="${TEL}">${icon('i-phone')}<span>Call</span></a>

@@ -50,6 +50,7 @@
 .is-closed .live__dot { background: var(--smoke); box-shadow: none; }
 .is-closed [data-ground^="night"] .live { color: var(--cream-2); }
 .live strong { font-weight: 700; white-space: nowrap; }
+.live__clock { display: inline-block; width: 1em; height: 1em; margin-right: .3em; vertical-align: -.14em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* chips and segmented controls */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }

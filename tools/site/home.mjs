@@ -71,15 +71,14 @@ export default page({
         <p class="hero__lede lede" data-enter>Cako is a vegetarian-only cake shop on Upper Kondhwa Road. We’re open every day from 11 am to 12 midnight, for the cake you need tonight.</p>
         <div class="hero__cta" data-enter>
           <a class="btn btn--primary" href="order.html" data-hero-cta>${icon('b-whatsapp', 1)}<span>Order on WhatsApp</span></a>
-          <a class="link" href="cakes.html">See all 22 cakes</a>
+          <a class="link" href="cakes.html">See all cakes</a>
         </div>
         <div class="hero__panel">
           <ul class="hero__facts" data-enter>
-            <li><b>22</b><span>cakes on the menu</span></li>
             <li><b>100%</b><span>vegetarian, always</span></li>
             <li><b>11–12</b><span>open daily, am to midnight</span></li>
           </ul>
-          <div class="hero__status" data-enter>${live('hero__live')}</div>
+          <div class="hero__status" data-enter>${live('hero__live', 'Open now, &lt;svg class=&quot;live__clock&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;9&quot;/&gt;&lt;path d=&quot;M12 7v5l3 2&quot;/&gt;&lt;/svg&gt;&lt;strong&gt;{left}&lt;/strong&gt; left')}</div>
           <p class="hero__note small" data-enter data-assumed>Home delivery, takeaway and seats inside.</p>
         </div>
       </div>
