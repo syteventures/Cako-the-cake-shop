@@ -1,0 +1,33 @@
+/* Floating WhatsApp button, bottom right on every page (markup in tools/site/shell.mjs).
+   WhatsApp green as a lit orb with a thin gold ring (the site's gold), a soft shadow under it,
+   a slow float and a glow that breathes out every few seconds. Sits under the preloader and the phone menu. */
+.wa-fab {
+  position: fixed; right: max(22px, calc(env(safe-area-inset-right) + 16px)); bottom: max(22px, calc(env(safe-area-inset-bottom) + 16px));
+  z-index: var(--z-bar); display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%;
+  color: #FFFFFF; text-decoration: none; isolation: isolate;
+  background: radial-gradient(circle at 32% 26%, #7DF0AC 0%, #2BD86C 38%, #1AAE55 72%, #0E7F3D 100%);
+  box-shadow:
+    0 0 0 2px rgb(242 194 122 / .95),          /* gold ring */
+    0 0 0 7px rgb(242 194 122 / .16),          /* soft outer halo */
+    inset 0 2px 3px rgb(255 255 255 / .5),     /* top shine */
+    inset 0 -6px 10px rgb(0 0 0 / .22),        /* bottom depth */
+    0 22px 34px -14px rgb(0 0 0 / .7),         /* shadow on the page below */
+    0 6px 14px -4px rgb(14 127 61 / .55);      /* green bounce light */
+  animation: wa-float 4s ease-in-out infinite;
+  transition: scale .25s var(--ease-out, ease);
+}
+/* glow that breathes out from behind the orb */
+.wa-fab::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: rgb(37 211 102 / .55); animation: wa-glow 3.2s ease-out infinite;
+}
+.wa-fab .icon { width: 33px; height: 33px; fill: currentColor; filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / .3)); }
+.wa-fab:hover { animation-play-state: paused; scale: 1.07; }
+.wa-fab:active { scale: .97; }
+.wa-fab:focus-visible { outline: 3px solid #FFD596; outline-offset: 5px; }
+
+@keyframes wa-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+@keyframes wa-glow { 0% { opacity: .7; scale: 1; } 70%, 100% { opacity: 0; scale: 1.55; } }
+
+@media (max-width: 599.98px) { .wa-fab { width: 58px; height: 58px; } .wa-fab .icon { width: 30px; height: 30px; } }
+@media (prefers-reduced-motion: reduce) { .wa-fab, .wa-fab::before { animation: none; } .wa-fab::before { opacity: 0; } }

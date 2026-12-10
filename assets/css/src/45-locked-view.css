@@ -1,0 +1,37 @@
+/* Locked first screen on laptops and PCs (mouse + at least 1024 px wide; phones and tablets keep their own layout).
+   The header, hero and ticker are drawn exactly as on a 1920 px wide screen, then scaled to the real width with zoom,
+   so every laptop and monitor shows the same picture, only bigger or smaller.
+   --s is the scale (real width / 1920). Inside the scaled parts, every size that would normally follow the screen
+   width (vw, svh, clamp tokens) is fixed at its 1920 value. Reference: 1920 x 928 browser window. */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  :root { --s: tan(atan2(100vw, 1920px)); }
+
+  .top, .ticker, .wa-fab { zoom: var(--s); }
+  /* hero heights are fixed too, so a taller window shows the same picture and the next section starts below the ticker */
+  .hero { zoom: calc(var(--s) * .84); }
+
+  /* 1920 values of the width-based tokens */
+  .top, .hero, .ticker {
+    --fs-display-xxl: 13rem; --fs-display-xl: 6.5rem; --fs-display-l: 5.25rem; --fs-h2: 3.75rem; --fs-h3: 2.375rem;
+    --fs-quote: 2.25rem; --fs-name: 1.75rem; --fs-lede: 1.375rem; --fs-ticker: 1.5rem; --fs-body: 1.125rem;
+    --fs-small: 0.9375rem; --fs-eyebrow: 0.9375rem; --section: 9.5rem; --section-tight: 6rem;
+    --gutter: 4rem; --gap: 1.5rem; --top-h: 4.5rem;
+  }
+  .top__bar { gap: 0 40px; }
+  .nav .nav__side { gap: 22px; }
+
+  .hero { --hero-right-shift: 80px; --hero-meta-right: 56px; padding-top: 247px; min-height: 928px; }
+  .hero__grid { min-height: 752px; }
+  .hero__mark { font-size: 480px; }
+  .hero__display { font-size: 107.52px; }
+  .hero__cake { width: min(100%, 620px); }
+  .hero__stage::after { width: min(80%, 448px, 545.6px); }
+  .hero__kicker { font-size: 1.25rem; }
+  .hero__lede { font-size: 1.25rem; }
+  .hero__live { font-size: 1.3rem; }
+  .hero__note { font-size: 1.25rem; }
+  .hero__panel .hero__facts li, .hero__panel .hero__facts li:nth-child(n) { padding: 22px 28px; }
+  .hero__panel .hero__status, .hero__panel .hero__note { padding: 16px 28px; }
+  .hero__facts b { font-size: 3.4rem; }
+  .hero__facts span { font-size: 1.12rem; }
+}
