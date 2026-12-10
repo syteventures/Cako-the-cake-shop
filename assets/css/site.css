@@ -679,6 +679,103 @@ textarea.input { min-height: 96px; resize: vertical; }
 
 .sec[data-ground="paper"] + .sec[data-ground="paper"] { padding-top: 0; }
 
+/* ==== src/05-preloader.css ==== */
+/* ==========================================================================
+   PRELOADER. A cake builds itself inside a gold arch, a tagline rises, a bar fills; then the two "doors" open on the page.
+   Markup: tools/site/shell.mjs (right after <body>). It only shows when <html> has .has-pre (set in <head>: first page of a visit,
+   or any page with ?preloader in the address; never for reduced motion or paused motion). Edit timings in the animation-delay values.
+   ========================================================================== */
+.pre { display: none; }
+html.has-pre, html.pre-leaving { overflow: hidden; }
+html.has-pre .pre, html.pre-leaving .pre { display: block; position: fixed; inset: 0; z-index: 10000; overflow: hidden; color: #FFF8F0; pointer-events: all; }
+
+/* the two doors carry the background, so the exit can slide them apart */
+.pre__door {
+  position: absolute; top: 0; bottom: 0; width: 50.2%; z-index: 0;
+  background-color: #5E0B11;
+  background-image: radial-gradient(ellipse 70% 58% at 50% 44%, #B01C2E 0%, #7C1020 46%, #4B070D 100%);
+  background-size: 200% 100%; transition: transform .65s cubic-bezier(.76, 0, .18, 1) .2s;
+}
+.pre__door--l { left: 0; background-position: 0 0; }
+.pre__door--r { right: 0; background-position: 100% 0; }
+.pre__sprinkles { position: absolute; inset: 0; z-index: 1; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg stroke-linecap='round' stroke-width='3.5' opacity='.22'%3E%3Cpath d='M24 34l9 5' stroke='%23F2C27A'/%3E%3Cpath d='M96 18l3 10' stroke='%23FFF3EA'/%3E%3Cpath d='M164 46l-8 6' stroke='%23F5A3B5'/%3E%3Cpath d='M50 104l10-3' stroke='%23FFF3EA'/%3E%3Cpath d='M132 118l4 9' stroke='%23F2C27A'/%3E%3Cpath d='M192 100l-9 4' stroke='%23FFF3EA'/%3E%3Cpath d='M34 176l7 7' stroke='%23F5A3B5'/%3E%3Cpath d='M104 192l10-4' stroke='%23F2C27A'/%3E%3Cpath d='M180 170l-4 9' stroke='%23FFF3EA'/%3E%3C/g%3E%3Cg fill='%23FFE7BC' opacity='.4'%3E%3Cpath d='M76 66l2 5 5 2-5 2-2 5-2-5-5-2 5-2z'/%3E%3Cpath d='M150 150l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 220px 220px; opacity: .7; animation: pre-drift 40ss linear infinite; }
+@keyframes pre-drift { to { background-position: 220px 220px; } }
+
+.pre__stage {
+  position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: clamp(10px, 2.4svh, 22px);
+  padding: 20px; text-align: center; transition: opacity .27s ease, transform .34s cubic-bezier(.5, 0, .75, 0);
+}
+.pre__glow {
+  position: absolute; z-index: -1; left: 50%; top: 46%; width: min(120vw, 720px); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 190, 110, .42), rgba(255, 150, 120, .12) 55%, transparent 72%);
+  opacity: 0; animation: pre-fade .95s ease .14s forwards, pre-breathe 2.18s ease-in-out 1.09s infinite;
+}
+@keyframes pre-fade { to { opacity: 1; } }
+@keyframes pre-breathe { 0%, 100% { scale: 1; } 50% { scale: 1.08; } }
+
+.pre__art { position: relative; width: min(64vw, 270px, calc(42svh * .79)); aspect-ratio: 300 / 380; }
+.pre__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+/* arch lines draw themselves */
+.pre__arch { fill: none; stroke: #F2C27A; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.pre__arch--a { stroke-width: 2.4; animation: pre-draw 1.02s cubic-bezier(.5, 0, .2, 1) .1s forwards; filter: drop-shadow(0 0 6px rgba(242, 194, 122, .6)); }
+.pre__arch--b { stroke-width: 1.2; stroke-opacity: .55; animation: pre-draw 1.02s cubic-bezier(.5, 0, .2, 1) .31s forwards; }
+@keyframes pre-draw { to { stroke-dashoffset: 0; } }
+
+/* the badge pops in under the apex of the arch */
+.pre__badge {
+  position: absolute; left: 50%; top: 19%; width: 29%; aspect-ratio: 1; translate: -50% 0; border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(242, 194, 122, .9), 0 0 0 7px rgba(242, 194, 122, .22), 0 10px 30px rgba(0, 0, 0, .4);
+  opacity: 0; scale: .2; animation: pre-pop .54s cubic-bezier(.2, 1.3, .35, 1) .37s forwards;
+}
+.pre__badge img { display: block; width: 100%; height: 100%; border-radius: 50%; }
+@keyframes pre-pop { to { opacity: 1; scale: 1; } }
+
+/* the cake builds from the plate up */
+.pre__part { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; transform: translateY(-26px) scale(.94); animation: pre-drop .48s cubic-bezier(.2, .95, .3, 1.15) forwards; }
+.pre__part--plate { animation-delay: .61s; }
+.pre__part--t1 { animation-delay: .78s; }
+.pre__part--t2 { animation-delay: 1.02s; }
+.pre__part--t3 { animation-delay: 1.26s; }
+.pre__part--candles { animation-delay: 1.5s; }
+@keyframes pre-drop { to { opacity: 1; transform: none; } }
+.pre__flame { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; animation: pre-light .27s ease 1.7s forwards, pre-flicker .75s ease-in-out 1.97s infinite; filter: drop-shadow(0 0 7px rgba(255, 181, 71, .95)); }
+.pre__flame--2 { animation-delay: 1.8s, 2.07s; }
+@keyframes pre-light { from { opacity: 0; scale: .2; } to { opacity: 1; scale: 1; } }
+@keyframes pre-flicker { 0%, 100% { scale: 1 1; rotate: 0deg; } 30% { scale: .9 1.12; rotate: -3deg; } 65% { scale: 1.06 .94; rotate: 3deg; } }
+
+/* twinkling stars around the arch */
+.pre__s { position: absolute; z-index: 1; width: 22px; height: 22px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='%23FFE7BC'%3E%3Cpath d='M30 4l4 18 18 4-18 4-4 18-4-18-18-4 18-4z'/%3E%3Cpath d='M50 38l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' fill-opacity='.7'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; opacity: 0; animation: pre-twinkle 1.63s ease-in-out infinite; }
+.pre__s--1 { left: -14%; top: 22%; animation-delay: 1.09s; }
+.pre__s--2 { right: -12%; top: 12%; width: 28px; height: 28px; animation-delay: 1.36s; }
+.pre__s--3 { left: -6%; top: 62%; width: 16px; height: 16px; animation-delay: 1.63s; }
+.pre__s--4 { right: -10%; top: 58%; width: 18px; height: 18px; animation-delay: 1.22s; }
+@keyframes pre-twinkle { 0%, 100% { opacity: 0; scale: .5; rotate: 0deg; } 50% { opacity: 1; scale: 1.05; rotate: 20deg; } }
+
+/* tagline: the words rise one after another */
+.pre__tag { margin: 0; font-family: var(--f-display, Georgia, serif); font-size: clamp(1.25rem, 5.4vw, 1.9rem); line-height: 1.2; font-weight: 500; letter-spacing: -.005em; max-width: 16em; }
+.pre__tag span { display: inline-block; opacity: 0; translate: 0 16px; animation: pre-rise .48s cubic-bezier(.16, 1, .3, 1) forwards; }
+.pre__tag span:nth-child(1) { animation-delay: 1.09s; }
+.pre__tag span:nth-child(2) { animation-delay: 1.19s; }
+.pre__tag span:nth-child(3) { animation-delay: 1.33s; font-style: italic; color: #F2C27A; }
+.pre__tag span:nth-child(4) { animation-delay: 1.43s; font-style: italic; color: #F2C27A; }
+@keyframes pre-rise { to { opacity: 1; translate: 0 0; } }
+
+/* progress */
+.pre__load { display: grid; justify-items: center; gap: 8px; opacity: 0; animation: pre-fade .41s ease .88s forwards; }
+.pre__bar { width: min(58vw, 200px); height: 3px; border-radius: 3px; background: rgba(255, 248, 240, .18); overflow: hidden; }
+.pre__fill { --p: 0; display: block; width: calc(var(--p) * 100%); height: 100%; border-radius: 3px; background: linear-gradient(90deg, #F2C27A, #FFE7BC); box-shadow: 0 0 10px rgba(242, 194, 122, .8); }
+.pre__meta { margin: 0; display: flex; gap: 8px; align-items: baseline; font-family: var(--f-text, system-ui, sans-serif); font-size: .75rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: #F0D6CB; }
+.pre__num { min-width: 2.2ch; text-align: right; color: #F2C27A; font-variant-numeric: tabular-nums; }
+
+/* exit: content lifts away, then the doors open */
+.pre--out { pointer-events: none; }
+.pre--out .pre__stage { opacity: 0; transform: scale(1.08); }
+.pre--out .pre__sprinkles { opacity: 0; transition: opacity .27s ease; }
+.pre--out .pre__door--l { transform: translateX(-101%); border-right: 1px solid rgba(242, 194, 122, .7); box-shadow: 4px 0 24px rgba(242, 194, 122, .3); }
+.pre--out .pre__door--r { transform: translateX(101%); border-left: 1px solid rgba(242, 194, 122, .7); box-shadow: -4px 0 24px rgba(242, 194, 122, .3); }
+@media (forced-colors: active) { .pre { display: none !important; } html.has-pre, html.pre-leaving { overflow: auto; } }
+
 /* ==== parts/midnight.css ==== */
 /* =====================================================================================
    Cako parts: midnight clock + steps, live hours dial, size and servings guide.
@@ -4876,10 +4973,84 @@ html[data-motion="paused"] .inside__row[aria-hidden="true"] { display: none; }
 .menu::before { inset: 5px; border: 1px solid rgba(255, 255, 255, .34); }
 .menu::after { inset: 10px; border: 1px dashed rgba(255, 255, 255, .2); }
 .menu > * { position: relative; z-index: 1; }
-.menu__nav li + li { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .38), transparent) center top / 120px 1px no-repeat; }
-.menu__nav a[aria-current="page"] { text-decoration-color: #fff; text-decoration-thickness: 2px; }
 .menu__foot { padding-top: 40px; }
 @media (forced-colors: active) { .menu::before, .menu::after { display: none; } }
+
+/* phones: "Have a cake in mind?" copy and button stay inside the panel (nothing clipped on the right) */
+@media (max-width: 959.98px) {
+  .custom__copy { grid-template-columns: minmax(0, 1fr); justify-items: stretch; }
+  .custom__copy .btn { width: 100%; max-width: 100%; justify-content: center; padding-inline: 16px; white-space: normal; text-align: center; }
+}
+
+/* Footer on phones: same layout as before, only the spacing between the texts is tighter. */
+@media (max-width: 719.98px) {
+  .foot { padding: 40px 0 20px; }
+  .foot__grid { gap: 22px; }
+  .foot__brand { gap: 8px; }
+  .foot__h { margin-bottom: 5px; }
+  .foot__col { gap: 6px; }
+  .foot__hours, .foot__links { gap: 0; }
+  .foot__links a { min-height: 34px; }
+  .foot__address { gap: 0; line-height: 1.4; }
+  .foot__contact { gap: 8px; }
+  .foot__legal { margin-top: 16px; padding-top: 10px; gap: 0 24px; }
+  .foot__tools .link { min-height: 36px; }
+}
+
+/* phone menu: every link is its own bordered panel (number, name, arrow); the page you are on is filled cream */
+.menu__nav { margin-top: clamp(16px, 3vh, 30px); }
+.menu__nav ul { gap: 10px; counter-reset: menu-n; }
+.menu__nav li { counter-increment: menu-n; }
+.menu__nav a {
+  position: relative; display: flex; width: 100%; min-height: 56px; padding: 6px 52px; border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, .32); background: rgba(255, 255, 255, .06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 8px 18px -12px rgba(0, 0, 0, .55);
+  font-size: clamp(1.5rem, 7vw, 1.875rem); text-decoration: none;
+  transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.menu__nav a::before {
+  content: counter(menu-n, decimal-leading-zero); position: absolute; left: 18px; top: 50%; translate: 0 -50%;
+  font-family: var(--f-body, inherit); font-size: .8125rem; font-weight: 600; letter-spacing: .08em; color: rgba(255, 255, 255, .62);
+}
+.menu__nav a::after {
+  content: ""; position: absolute; right: 16px; top: 50%; width: 20px; height: 20px; translate: 0 -50%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat; opacity: .75;
+}
+.menu__nav a:active { background: rgba(255, 255, 255, .14); transform: scale(.985); }
+.menu__nav a[aria-current="page"] { background: #FFF3EA; border-color: #FFF3EA; color: var(--night-3); text-decoration: none; }
+.menu__nav a[aria-current="page"]::before { color: rgba(90, 14, 20, .6); }
+.menu__nav a[aria-current="page"]::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235A0E14' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E"); opacity: .9; }
+
+/* ==== Hero background (home): warm glows, a light sprinkle scatter, gold arch rings behind the cake, twinkling sparkles ==== */
+.hero {
+  background-image:
+    radial-gradient(60% 34% at 50% 52%, rgba(255, 190, 120, .2), transparent 72%),
+    radial-gradient(50% 26% at 12% 6%, rgba(255, 140, 150, .13), transparent 72%),
+    radial-gradient(50% 26% at 92% 30%, rgba(255, 200, 140, .1), transparent 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg stroke-linecap='round' stroke-width='3.5' opacity='.2'%3E%3Cpath d='M24 34l9 5' stroke='%23F2C27A'/%3E%3Cpath d='M96 18l3 10' stroke='%23FFF3EA'/%3E%3Cpath d='M164 46l-8 6' stroke='%23F5A3B5'/%3E%3Cpath d='M50 104l10-3' stroke='%23FFF3EA'/%3E%3Cpath d='M132 118l4 9' stroke='%23F2C27A'/%3E%3Cpath d='M192 100l-9 4' stroke='%23FFF3EA'/%3E%3Cpath d='M34 176l7 7' stroke='%23F5A3B5'/%3E%3Cpath d='M104 192l10-4' stroke='%23F2C27A'/%3E%3Cpath d='M180 170l-4 9' stroke='%23FFF3EA'/%3E%3C/g%3E%3Cg fill='%23FFE7BC' opacity='.38'%3E%3Cpath d='M76 66l2 5 5 2-5 2-2 5-2-5-5-2 5-2z'/%3E%3Cpath d='M150 150l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z'/%3E%3Ccircle cx='200' cy='26' r='1.8'/%3E%3Ccircle cx='14' cy='132' r='1.8'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 100% 100%, 220px 220px;
+}
+.hero__stage::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none; left: 50%; bottom: -4px; translate: -50% 0;
+  width: min(104%, 540px); aspect-ratio: 1; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' fill='none' stroke='%23F2C27A' stroke-linecap='round'%3E%3Cpath d='M10 400V200a190 190 0 0 1 380 0v200' stroke-opacity='.34' stroke-width='2'/%3E%3Cpath d='M44 400V200a156 156 0 0 1 312 0v200' stroke-opacity='.22' stroke-width='2'/%3E%3Cpath d='M78 400V200a122 122 0 0 1 244 0v200' stroke-opacity='.13' stroke-width='2'/%3E%3C/svg%3E") center bottom / contain no-repeat;
+}
+.hero::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='%23FFE7BC'%3E%3Cpath d='M30 4l4 18 18 4-18 4-4 18-4-18-18-4 18-4z'/%3E%3Cpath d='M50 38l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' fill-opacity='.7'/%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='%23FFE7BC'%3E%3Cpath d='M30 4l4 18 18 4-18 4-4 18-4-18-18-4 18-4z'/%3E%3Cpath d='M50 38l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' fill-opacity='.7'/%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='%23FFE7BC'%3E%3Cpath d='M30 4l4 18 18 4-18 4-4 18-4-18-18-4 18-4z'/%3E%3Cpath d='M50 38l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' fill-opacity='.7'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 7% top calc(var(--top-h) + 6%), left 5% top 46%, right 9% top 66%;
+  background-size: 30px 30px, 22px 22px, 26px 26px;
+  opacity: .9; animation: hero-twinkle 4.2s ease-in-out infinite;
+}
+@keyframes hero-twinkle { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hero::after { animation: none; opacity: .6; } }
+@media (min-width: 960px) {
+  .hero__stage::after { width: min(100%, 600px); }
+  .hero::after { background-position: right 4% top calc(var(--top-h) + 4%), left 3% top 56%, right 46% top 12%; background-size: 36px 36px, 26px 26px, 28px 28px; }
+}
+
+/* Hero headline "Bringing sweetness / to every occasion." is longer than the old one, so it is set a little smaller and may use the full column */
+.hero__display { max-width: none; font-size: clamp(2rem, 0.4rem + 9.6vw, 4rem); }
 
 /* ==== src/90-motion.css ==== */
 /* ---------------------------------------------------------------- motion support (motion.js; brief section 13) */

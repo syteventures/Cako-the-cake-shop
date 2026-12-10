@@ -869,7 +869,81 @@ html[data-motion="paused"] .inside__row[aria-hidden="true"] { display: none; }
 .menu::before { inset: 5px; border: 1px solid rgba(255, 255, 255, .34); }
 .menu::after { inset: 10px; border: 1px dashed rgba(255, 255, 255, .2); }
 .menu > * { position: relative; z-index: 1; }
-.menu__nav li + li { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .38), transparent) center top / 120px 1px no-repeat; }
-.menu__nav a[aria-current="page"] { text-decoration-color: #fff; text-decoration-thickness: 2px; }
 .menu__foot { padding-top: 40px; }
 @media (forced-colors: active) { .menu::before, .menu::after { display: none; } }
+
+/* phones: "Have a cake in mind?" copy and button stay inside the panel (nothing clipped on the right) */
+@media (max-width: 959.98px) {
+  .custom__copy { grid-template-columns: minmax(0, 1fr); justify-items: stretch; }
+  .custom__copy .btn { width: 100%; max-width: 100%; justify-content: center; padding-inline: 16px; white-space: normal; text-align: center; }
+}
+
+/* Footer on phones: same layout as before, only the spacing between the texts is tighter. */
+@media (max-width: 719.98px) {
+  .foot { padding: 40px 0 20px; }
+  .foot__grid { gap: 22px; }
+  .foot__brand { gap: 8px; }
+  .foot__h { margin-bottom: 5px; }
+  .foot__col { gap: 6px; }
+  .foot__hours, .foot__links { gap: 0; }
+  .foot__links a { min-height: 34px; }
+  .foot__address { gap: 0; line-height: 1.4; }
+  .foot__contact { gap: 8px; }
+  .foot__legal { margin-top: 16px; padding-top: 10px; gap: 0 24px; }
+  .foot__tools .link { min-height: 36px; }
+}
+
+/* phone menu: every link is its own bordered panel (number, name, arrow); the page you are on is filled cream */
+.menu__nav { margin-top: clamp(16px, 3vh, 30px); }
+.menu__nav ul { gap: 10px; counter-reset: menu-n; }
+.menu__nav li { counter-increment: menu-n; }
+.menu__nav a {
+  position: relative; display: flex; width: 100%; min-height: 56px; padding: 6px 52px; border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, .32); background: rgba(255, 255, 255, .06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 8px 18px -12px rgba(0, 0, 0, .55);
+  font-size: clamp(1.5rem, 7vw, 1.875rem); text-decoration: none;
+  transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.menu__nav a::before {
+  content: counter(menu-n, decimal-leading-zero); position: absolute; left: 18px; top: 50%; translate: 0 -50%;
+  font-family: var(--f-body, inherit); font-size: .8125rem; font-weight: 600; letter-spacing: .08em; color: rgba(255, 255, 255, .62);
+}
+.menu__nav a::after {
+  content: ""; position: absolute; right: 16px; top: 50%; width: 20px; height: 20px; translate: 0 -50%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat; opacity: .75;
+}
+.menu__nav a:active { background: rgba(255, 255, 255, .14); transform: scale(.985); }
+.menu__nav a[aria-current="page"] { background: #FFF3EA; border-color: #FFF3EA; color: var(--night-3); text-decoration: none; }
+.menu__nav a[aria-current="page"]::before { color: rgba(90, 14, 20, .6); }
+.menu__nav a[aria-current="page"]::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235A0E14' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E"); opacity: .9; }
+
+/* ==== Hero background (home): warm glows, a light sprinkle scatter, gold arch rings behind the cake, twinkling sparkles ==== */
+.hero {
+  background-image:
+    radial-gradient(60% 34% at 50% 52%, rgba(255, 190, 120, .2), transparent 72%),
+    radial-gradient(50% 26% at 12% 6%, rgba(255, 140, 150, .13), transparent 72%),
+    radial-gradient(50% 26% at 92% 30%, rgba(255, 200, 140, .1), transparent 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg stroke-linecap='round' stroke-width='3.5' opacity='.2'%3E%3Cpath d='M24 34l9 5' stroke='%23F2C27A'/%3E%3Cpath d='M96 18l3 10' stroke='%23FFF3EA'/%3E%3Cpath d='M164 46l-8 6' stroke='%23F5A3B5'/%3E%3Cpath d='M50 104l10-3' stroke='%23FFF3EA'/%3E%3Cpath d='M132 118l4 9' stroke='%23F2C27A'/%3E%3Cpath d='M192 100l-9 4' stroke='%23FFF3EA'/%3E%3Cpath d='M34 176l7 7' stroke='%23F5A3B5'/%3E%3Cpath d='M104 192l10-4' stroke='%23F2C27A'/%3E%3Cpath d='M180 170l-4 9' stroke='%23FFF3EA'/%3E%3C/g%3E%3Cg fill='%23FFE7BC' opacity='.38'%3E%3Cpath d='M76 66l2 5 5 2-5 2-2 5-2-5-5-2 5-2z'/%3E%3Cpath d='M150 150l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z'/%3E%3Ccircle cx='200' cy='26' r='1.8'/%3E%3Ccircle cx='14' cy='132' r='1.8'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 100% 100%, 220px 220px;
+}
+.hero__stage::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none; left: 50%; bottom: -4px; translate: -50% 0;
+  width: min(104%, 540px); aspect-ratio: 1; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' fill='none' stroke='%23F2C27A' stroke-linecap='round'%3E%3Cpath d='M10 400V200a190 190 0 0 1 380 0v200' stroke-opacity='.34' stroke-width='2'/%3E%3Cpath d='M44 400V200a156 156 0 0 1 312 0v200' stroke-opacity='.22' stroke-width='2'/%3E%3Cpath d='M78 400V200a122 122 0 0 1 244 0v200' stroke-opacity='.13' stroke-width='2'/%3E%3C/svg%3E") center bottom / contain no-repeat;
+}
+.hero::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='%23FFE7BC'%3E%3Cpath d='M30 4l4 18 18 4-18 4-4 18-4-18-18-4 18-4z'/%3E%3Cpath d='M50 38l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' fill-opacity='.7'/%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='%23FFE7BC'%3E%3Cpath d='M30 4l4 18 18 4-18 4-4 18-4-18-18-4 18-4z'/%3E%3Cpath d='M50 38l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' fill-opacity='.7'/%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='%23FFE7BC'%3E%3Cpath d='M30 4l4 18 18 4-18 4-4 18-4-18-18-4 18-4z'/%3E%3Cpath d='M50 38l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' fill-opacity='.7'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 7% top calc(var(--top-h) + 6%), left 5% top 46%, right 9% top 66%;
+  background-size: 30px 30px, 22px 22px, 26px 26px;
+  opacity: .9; animation: hero-twinkle 4.2s ease-in-out infinite;
+}
+@keyframes hero-twinkle { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hero::after { animation: none; opacity: .6; } }
+@media (min-width: 960px) {
+  .hero__stage::after { width: min(100%, 600px); }
+  .hero::after { background-position: right 4% top calc(var(--top-h) + 4%), left 3% top 56%, right 46% top 12%; background-size: 36px 36px, 26px 26px, 28px 28px; }
+}
+
+/* Hero headline "Bringing sweetness / to every occasion." is longer than the old one, so it is set a little smaller and may use the full column */
+.hero__display { max-width: none; font-size: clamp(2rem, 0.4rem + 9.6vw, 4rem); }
