@@ -5033,7 +5033,7 @@ html[data-motion="paused"] .inside__row[aria-hidden="true"] { display: none; }
 }
 .hero__stage::after {
   content: ""; position: absolute; z-index: -1; pointer-events: none; left: 50%; bottom: -4px; translate: -50% 0;
-  width: min(104%, 540px); aspect-ratio: 1; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' fill='none' stroke='%23F2C27A' stroke-linecap='round'%3E%3Cpath d='M10 400V200a190 190 0 0 1 380 0v200' stroke-opacity='.34' stroke-width='2'/%3E%3Cpath d='M44 400V200a156 156 0 0 1 312 0v200' stroke-opacity='.22' stroke-width='2'/%3E%3Cpath d='M78 400V200a122 122 0 0 1 244 0v200' stroke-opacity='.13' stroke-width='2'/%3E%3C/svg%3E") center bottom / contain no-repeat;
+  width: min(83%, 432px); aspect-ratio: 4 / 5; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 400' fill='none' stroke='%23F2C27A' stroke-linecap='round'%3E%3Cpath d='M10 400V160a150 150 0 0 1 300 0v240' stroke-opacity='.34' stroke-width='2'/%3E%3Cpath d='M44 400V160a116 116 0 0 1 232 0v240' stroke-opacity='.22' stroke-width='2'/%3E%3Cpath d='M78 400V160a82 82 0 0 1 164 0v240' stroke-opacity='.13' stroke-width='2'/%3E%3C/svg%3E") center bottom / contain no-repeat;
 }
 .hero::after {
   content: ""; position: absolute; z-index: -1; pointer-events: none; inset: 0;
@@ -5076,11 +5076,11 @@ html[data-motion="paused"] .inside__row[aria-hidden="true"] { display: none; }
 @media (min-width: 960px) { .hero__display { font-size: clamp(4rem, 5.6vw, 7rem); } }
 @media (min-width: 600px) {
   .hero__stage::after {
-    width: min(104%, 540px, calc(min(100%, 420px) * 1.1)); aspect-ratio: 92 / 100;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 368 400' fill='none' stroke='%23F2C27A' stroke-linecap='round'%3E%3Cpath d='M10 400V184a174 174 0 0 1 348 0v216' stroke-opacity='.34' stroke-width='2'/%3E%3Cpath d='M44 400V184a140 140 0 0 1 280 0v216' stroke-opacity='.22' stroke-width='2'/%3E%3Cpath d='M78 400V184a106 106 0 0 1 212 0v216' stroke-opacity='.13' stroke-width='2'/%3E%3C/svg%3E"); background-size: 100% 100%; background-position: center bottom;
+    width: min(83%, 432px, calc(min(100%, 420px) * .88)); aspect-ratio: 74 / 100;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 296 400' fill='none' stroke='%23F2C27A' stroke-linecap='round'%3E%3Cpath d='M10 400V148a138 138 0 0 1 276 0v252' stroke-opacity='.34' stroke-width='2'/%3E%3Cpath d='M44 400V148a104 104 0 0 1 208 0v252' stroke-opacity='.22' stroke-width='2'/%3E%3Cpath d='M78 400V148a70 70 0 0 1 140 0v252' stroke-opacity='.13' stroke-width='2'/%3E%3C/svg%3E"); background-size: 100% 100%; background-position: center bottom;
   }
 }
-@media (min-width: 960px) { .hero__stage::after { width: min(100%, 560px, calc(min(100%, 620px, 70svh) * 1.1)); } }
+@media (min-width: 960px) { .hero__stage::after { width: min(80%, 448px, calc(min(100%, 620px, 70svh) * .88)); } }
 
 /* ==== src/90-motion.css ==== */
 /* ---------------------------------------------------------------- motion support (motion.js; brief section 13) */
