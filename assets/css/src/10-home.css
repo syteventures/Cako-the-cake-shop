@@ -730,3 +730,10 @@ html.has-motion .custom__sketch-note { display: block; }
   .tt.is-ready .tt__card { order: 2; margin-top: 4px; gap: 10px; padding: 20px 22px; }
   .tt.is-ready .tt__bar { order: 3; margin-top: 16px; }
 }
+
+
+/* phones: keep the party-corner and arch-wall feature photos off the home page */
+@media (max-width: 959.98px) {
+  .inside__fig.inside__c,
+  .inside__fig.inside__d { display: none; }
+}
