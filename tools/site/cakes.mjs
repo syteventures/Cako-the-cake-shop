@@ -1,11 +1,12 @@
 // Cakes page (brief section 10, "the night display case"). Copy: _workfiles/content.md "CAKES", word for word.
 // Styles: assets/css/src/20-pages.css (case-hero, filterbar, shelves, dcake, sstrip, know, ccta).
 // Behaviour: assets/js/site.js (filter chips + hash, live region, Shelves / Price list view, hand-written FLIP).
-import { CAKES, FEATURED, bySlug, icon, part } from './data.mjs';
-import { ALT, CAT_NAMES, catCount, inr, WA_CUSTOM, mark } from './content.mjs';
+import { CAKES, FEATURED, bySlug, icon, part, crumbs } from './data.mjs';
+import { ALT, CAT_NAMES, catCount, inr, WA_CUSTOM, mark, faqList, faqJsonLd } from './content.mjs';
 import { page } from './shell.mjs';
 
 const r1 = (v) => Math.round(v * 10) / 10;
+const CAKES_FAQ = ['F1', 'F14', 'F2', 'F13'];
 const fav = new Set(FEATURED);
 // the moving strip at the foot of the custom-cake panel: the occasions people order cakes for
 const STRIP_OCCASIONS = ['Birthdays', 'Anniversaries', 'Midnight surprises', 'Kids’ parties', 'Baby showers', 'Engagements', 'Weddings', 'Graduations', 'Farewells', 'Housewarmings', 'Office celebrations', 'Festivals'];
@@ -101,7 +102,7 @@ export default page({
   title: 'Birthday Cakes in Bibvewadi, Pune | Cako Cake',
   description: 'Chocolate truffle, black forest, rasmalai, red velvet and 18 more vegetarian cakes, in half kg and 1 kg. Pick one and order on WhatsApp from Cako, Pune.',
   ogTitle: 'Birthday Cakes in Bibvewadi, Pune',
-  jsonld: part('jsonld.html'),
+  jsonld: part('jsonld.html') + '\n' + faqJsonLd(CAKES_FAQ) + '\n' + crumbs([['Home', 'index.html'], ['Cakes', 'cakes.html']]),
   bodyClass: 'page-cakes',
   body: `
   <section class="ihero case-hero" id="cakes-top" data-ground="night" aria-labelledby="cakes-title">
@@ -112,7 +113,7 @@ export default page({
         <div class="case-hero__num" aria-hidden="true">22</div>
       </div>
       <div class="case-hero__copy">
-        <p class="lede">Chocolate, fruit and cream, the classics, and two cakes made for big days. All vegetarian, in ½ kg and 1 kg.</p>
+        <p class="lede">Vegetarian birthday cakes from our cake shop on Upper Kondhwa Road, Bibvewadi. Chocolate, fruit and cream, the classics, and two cakes made for big days, in ½ kg and 1 kg.</p>
         <p class="small" data-assumed>Prices depend on the cake, the size and the design. WhatsApp us what you need and we’ll send you today’s price.</p>
       </div>
     </div>
@@ -183,6 +184,13 @@ export default page({
         <p class="lede">Send us a photo of the cake you have in mind, with the date and the size. We’ll tell you what we can make.</p>
         <a class="btn btn--primary" href="${WA_CUSTOM}" target="_blank" rel="noopener">${icon('b-whatsapp', 1)}<span>Ask about a custom cake</span></a>
       </div>
+    </div>
+  </section>
+
+  <section class="ofaq" id="faq" data-ground="night-2" aria-labelledby="faq-title">
+    <div class="wrap ip-grid">
+      <h2 class="h2 ofaq__title" id="faq-title">Questions about our cakes</h2>
+      ${faqList(CAKES_FAQ)}
     </div>
   </section>`,
 });

@@ -531,18 +531,7 @@ html[data-motion="paused"] .inside__row[aria-hidden="true"] { display: none; }
   color: #FFD98F;
   text-shadow: 0 0 12px rgba(255, 208, 120, .7), 0 0 30px rgba(255, 172, 70, .55), 0 0 64px rgba(255, 140, 50, .4), 0 3px 14px rgba(40, 4, 8, .55);
 }
-@keyframes hero-glow-white {
-  from { text-shadow: 0 0 10px rgba(255, 246, 228, .42), 0 0 28px rgba(255, 214, 150, .32), 0 0 60px rgba(255, 170, 90, .22), 0 3px 16px rgba(40, 4, 8, .6); }
-  to   { text-shadow: 0 0 16px rgba(255, 246, 228, .62), 0 0 40px rgba(255, 214, 150, .5), 0 0 82px rgba(255, 170, 90, .38), 0 3px 16px rgba(40, 4, 8, .6); }
-}
-@keyframes hero-glow-gold {
-  from { text-shadow: 0 0 10px rgba(255, 208, 120, .55), 0 0 26px rgba(255, 172, 70, .42), 0 0 56px rgba(255, 140, 50, .3), 0 3px 14px rgba(40, 4, 8, .55); }
-  to   { text-shadow: 0 0 16px rgba(255, 208, 120, .85), 0 0 40px rgba(255, 172, 70, .68), 0 0 80px rgba(255, 140, 50, .5), 0 3px 14px rgba(40, 4, 8, .55); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hero__display { animation: hero-glow-white 5s ease-in-out infinite alternate; }
-  .hero__line--accent { animation: hero-glow-gold 5s ease-in-out infinite alternate; }
-}
+/* the headline glow is held steady: animating its 4-layer text-shadow repainted the whole headline every frame (the hero lag) */
 
 
 /* ==========================================================================

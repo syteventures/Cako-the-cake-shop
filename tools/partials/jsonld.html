@@ -4,17 +4,17 @@
   "@graph": [
     {
       "@type": "Bakery",
-      "@id": "https://cako-the-cake-shop.vercel.app/#bakery",
+      "@id": "{{SITE}}#bakery",
       "name": "Cako Cake",
       "alternateName": ["केको केक", "Cako - The Cake Shop", "Cako The Cake Shop", "Cako"],
-      "description": "Vegetarian-only cake shop and bakery on Upper Kondhwa Road, Bibvewadi, Pune. Open every day from 11 am to 12 midnight, with home delivery, takeaway and seating.",
-      "url": "https://cako-the-cake-shop.vercel.app/",
-      "logo": "https://cako-the-cake-shop.vercel.app/assets/brand/cako-badge.svg",
-      "image": ["https://cako-the-cake-shop.vercel.app/assets/img/og-cako.jpg"],
+      "description": "Vegetarian-only cake shop and bakery on Upper Kondhwa Road, Kasat Nagar, Bibvewadi (also spelt Bibwewadi), Pune. Open every day from 11 am to 12 midnight. Orders on WhatsApp.",
+      "url": "{{SITE}}",
+      "logo": "{{SITE}}assets/icons/app/icon-512.png",
+      "image": ["{{SITE}}assets/img/og-cako.jpg"],
       "telephone": "+918446966779",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Survey 658/9, Ambika Nagar, Upper Kondhwa Road, Bibvewadi",
+        "streetAddress": "Survey 658/9, Ambika Nagar, Upper Kondhwa Road, Kasat Nagar, Bibvewadi",
         "addressLocality": "Pune",
         "addressRegion": "Maharashtra",
         "postalCode": "411037",
@@ -31,13 +31,9 @@
         }
       ],
       "servesCuisine": ["Bakery", "Cakes", "Desserts"],
-      "priceRange": "₹",
       "currenciesAccepted": "INR",
       "amenityFeature": [
-        { "@type": "LocationFeatureSpecification", "name": "Vegetarian only", "value": true },
-        { "@type": "LocationFeatureSpecification", "name": "Home delivery", "value": true },
-        { "@type": "LocationFeatureSpecification", "name": "Takeaway", "value": true },
-        { "@type": "LocationFeatureSpecification", "name": "Seating", "value": true }
+        { "@type": "LocationFeatureSpecification", "name": "Vegetarian only", "value": true }
       ],
       "potentialAction": {
         "@type": "OrderAction",
@@ -52,11 +48,11 @@
     },
     {
       "@type": "WebSite",
-      "@id": "https://cako-the-cake-shop.vercel.app/#website",
-      "url": "https://cako-the-cake-shop.vercel.app/",
+      "@id": "{{SITE}}#website",
+      "url": "{{SITE}}",
       "name": "Cako Cake",
       "inLanguage": "en-IN",
-      "publisher": { "@id": "https://cako-the-cake-shop.vercel.app/#bakery" }
+      "publisher": { "@id": "{{SITE}}#bakery" }
     }
   ]
 }

@@ -2,14 +2,15 @@
 // Three sections: the hero, "Hours and directions" (hours, finding us, address and map in one) and "Visiting questions".
 // Styles: assets/css/src/20-pages.css (vhero, vaddr, vmap, vfaq, vtalk) and the v26 block at the end of assets/css/src/40-textures.css.
 // Behaviour: assets/js/parts/midnight.js (the live hours dial) and assets/js/site.js (today's row, copy address, map facade).
-import { DIRECTIONS, icon, live, part } from './data.mjs';
-import { ALT, TEL, WA, PHONE_TEXT, faqList, faqJsonLd } from './content.mjs';
+import { DIRECTIONS, icon, live, part, crumbs } from './data.mjs';
+import { ALT, TEL, WA, PHONE_TEXT, faqList, faqJsonLd, qaList } from './content.mjs';
 import { page } from './shell.mjs';
 import { hoursDial } from './parts/midnight.mjs';
 
 const VISIT_FAQ = ['F3', 'F1', 'F4', 'F5'];
+const VISIT_QA = ['F11', 'F12'];
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-const ADDRESS_ONE_LINE = 'Survey 658/9, Ambika Nagar, Upper Kondhwa Road, Bibvewadi, Pune, Maharashtra 411037';
+const ADDRESS_ONE_LINE = 'Survey 658/9, Ambika Nagar, Upper Kondhwa Road, Kasat Nagar, Bibvewadi, Pune, Maharashtra 411037';
 const MAP_SRC = 'https://maps.google.com/maps?q=18.4610957,73.875732&amp;z=16&amp;output=embed';
 const MAP_LABEL = 'Map of Upper Kondhwa Road, Bibvewadi, with Cako marked.';
 
@@ -47,10 +48,10 @@ const dial = hoursDial({ tone: 'night', size: 'lg' }).replace(
 
 export default page({
   file: 'visit.html',
-  title: 'Hours and Directions | Cako Cake, Bibvewadi, Pune',
-  description: 'Cako Cake, Survey 658/9, Ambika Nagar, Upper Kondhwa Road, Bibvewadi, Pune 411037. Open every day, 11 am to 12 midnight. Call +91 84469 66779.',
-  ogTitle: 'Hours and Directions',
-  jsonld: part('jsonld.html') + '\n' + faqJsonLd(VISIT_FAQ),
+  title: 'Cako Cake, Upper Kondhwa Road, Bibvewadi: Hours, Map',
+  description: 'Cako Cake, Survey 658/9, Ambika Nagar, Upper Kondhwa Road, Kasat Nagar, Bibvewadi, Pune 411037. Open every day, 11 am to 12 midnight. Call +91 84469 66779.',
+  ogTitle: 'Cako Cake: hours and directions',
+  jsonld: part('jsonld.html') + '\n' + faqJsonLd([...VISIT_QA, ...VISIT_FAQ]) + '\n' + crumbs([['Home', 'index.html'], ['Visit', 'visit.html']]),
   parts: ['midnight'],
   bodyClass: 'page-visit',
   body: `
@@ -100,13 +101,13 @@ export default page({
           </div>
           <div class="vplan__block" id="directions" aria-labelledby="directions-title">
             <h3 class="vplan__h" id="directions-title">Finding us</h3>
-            <p class="lede vplan__find" data-assumed>We’re on Upper Kondhwa Road in Ambika Nagar, Bibvewadi (also spelt Bibwewadi), Pune 411037. Tap Get directions for the route from where you are. Lost on the way? Call us and we’ll guide you in.</p>
+            <p class="lede vplan__find" data-assumed>We’re on Upper Kondhwa Road in Ambika Nagar, Kasat Nagar, Bibvewadi (also spelt Bibwewadi), Pune 411037. Tap Get directions for the route from where you are. Lost on the way? Call us and we’ll guide you in.</p>
           </div>
         </div>
         <div class="vplan__col">
           <div class="vplan__block" id="address" aria-labelledby="address-title">
             <h3 class="vplan__h" id="address-title">Address</h3>
-            <address class="vaddr__lines" data-assumed>Survey 658/9, Ambika Nagar,<br>Upper Kondhwa Road, Bibvewadi,<br>Pune, Maharashtra 411037</address>
+            <address class="vaddr__lines">Survey 658/9, Ambika Nagar,<br>Upper Kondhwa Road, Kasat Nagar,<br>Bibvewadi, Pune, Maharashtra 411037</address>
             <div class="vaddr__acts">
               <a class="btn btn--primary" href="${DIRECTIONS}" target="_blank" rel="noopener">${icon('i-navigation')}<span>Get directions</span></a>
               <button class="btn btn--secondary" type="button" data-copy-address data-text="${ADDRESS_ONE_LINE}"><span class="copy-ico copy-ico--a">${icon('i-copy')}</span><span class="copy-ico copy-ico--b">${icon('i-check')}</span><span data-copy-label>Copy address</span></button>
@@ -132,6 +133,7 @@ export default page({
     <div class="wrap ip-grid vfaq__grid">
       <h2 class="h2 vfaq__title" id="faq-title">Visiting questions</h2>
       <div class="vfaq__list">
+        ${qaList(VISIT_QA)}
         ${faqList(VISIT_FAQ)}
       </div>
     </div>

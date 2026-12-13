@@ -139,7 +139,7 @@
     }
     root.addEventListener('pointerdown', function (e) {
       if (s.drag || e.button > 0) return;
-      s.drag = { id: e.pointerId, x: e.clientX, t: e.timeStamp };
+      s.drag = { id: e.pointerId, x: e.clientX / (root.currentCSSZoom || 1), t: e.timeStamp };
       s.v = s.vd = 0;
       try { root.setPointerCapture(e.pointerId); } catch (x) { /* capture is optional */ }
       root.classList.add('is-drag');
@@ -148,10 +148,10 @@
     root.addEventListener('pointermove', function (e) {
       var g = s.drag;
       if (!g || e.pointerId !== g.id) return;
-      var da = (e.clientX - g.x) * DEG_PX / (s.w || 1), dt = Math.max(8, e.timeStamp - g.t);
+      var da = (e.clientX / (root.currentCSSZoom || 1) - g.x) * DEG_PX / (s.w || 1), dt = Math.max(8, e.timeStamp - g.t);
       s.a += da;
       s.vd = 0.7 * s.vd + 0.3 * da / dt;
-      g.x = e.clientX; g.t = e.timeStamp;
+      g.x = e.clientX / (root.currentCSSZoom || 1); g.t = e.timeStamp;
       kick();
     });
     ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (t) { root.addEventListener(t, end); });

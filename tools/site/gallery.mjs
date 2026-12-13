@@ -3,7 +3,7 @@
 // Styles: assets/css/src/30-gallery.css. Behaviour: assets/js/parts/gallery.js (filters, lightbox, film play/pause).
 import fs from 'node:fs';
 import path from 'node:path';
-import { root } from './data.mjs';
+import { root, part, crumbs } from './data.mjs';
 import { page } from './shell.mjs';
 
 const PHOTOS = JSON.parse(fs.readFileSync(path.join(root, 'tools/site/gallery.json'), 'utf8'));
@@ -33,6 +33,7 @@ export default page({
   title: 'Gallery | Cako Cake, Bibvewadi, Pune',
   description: 'Photos and short films from Cako Cake on Upper Kondhwa Road, Bibvewadi: the lit arch wall, the cake counter and the party corner.',
   ogTitle: 'Inside Cako',
+  jsonld: part('jsonld.html') + '\n' + crumbs([['Home', 'index.html'], ['Gallery', 'gallery.html']]),
   parts: ['gallery'],
   bodyClass: 'page-gallery',
   body: `
@@ -59,6 +60,19 @@ export default page({
       <ul class="gal__grid">
         ${items.join('\n        ')}
       </ul>
+    </div>
+  </section>
+
+  <section class="sec gtext" id="the-shop" data-ground="night" aria-labelledby="the-shop-title">
+    <div class="wrap ip-grid">
+      <h2 class="h2 gtext__title" id="the-shop-title">Inside our cake shop on Upper Kondhwa Road</h2>
+      <div class="gtext__body">
+        <p>Cako Cake is in Kasat Nagar, Bibvewadi, on Upper Kondhwa Road. You’ll know the shop by its red wall with white arches. The arches are lit, and our red Cako sign hangs in one of them under a pendant lamp.</p>
+        <p>The cakes sit in a glass case below the arches. The photos on our Cakes page are our own cakes, from the chocolate truffle to the red velvet heart, and everything on the counter is vegetarian.</p>
+        <p>In one corner there’s a teal sofa with pink and white balloons and a Happy Birthday banner on the wall. The shelves inside the arches hold party hats and gift boxes.</p>
+        <p>We’re open every day from 11 am to 12 midnight. The Visit page has the map and directions. If you’d rather not wait at the counter, send your order on WhatsApp first and pick the cake up when it’s ready.</p>
+        <p class="gtext__links"><a class="link" href="cakes.html">See the cakes</a><a class="link" href="visit.html">Hours and directions</a><a class="link" href="order.html">Order on WhatsApp</a></p>
+      </div>
     </div>
   </section>
 

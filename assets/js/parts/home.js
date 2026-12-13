@@ -67,7 +67,7 @@
   var sizeKey = { '0.5': 'half', '1': '1kg', '1.5': '1.5kg', '2': '2kg' };
   document.addEventListener('change', function (e) {
     if (!sizeLink || !e.target.matches || !e.target.matches('.sguide__opt input')) return;
-    sizeLink.setAttribute('href', 'order.html?size=' + (sizeKey[e.target.value] || '1kg'));
+    sizeLink.setAttribute('href', '/order?size=' + (sizeKey[e.target.value] || '1kg'));
   });
 
   /* ---------------------------------------------------------------- 12. the live countdown (Pune time, whatever the visitor's zone) */
@@ -124,7 +124,7 @@
     if (facing.getAttribute('data-slug') === e.detail.slug) return;
     facing.setAttribute('data-slug', e.detail.slug);
     facing.textContent = e.detail.name || e.detail.slug;
-    facing.setAttribute('href', 'order.html#order-' + e.detail.slug);
+    facing.setAttribute('href', '/order#order-' + e.detail.slug);
     swapPic(e.detail.slug, e.detail.name || e.detail.slug);
   });
 
@@ -133,7 +133,7 @@
   function swapPic(slug, name) {
     if (!pic || !picImg) return;
     var base = '/assets/img/cut/' + slug, next = new Image();
-    pic.setAttribute('href', 'order.html#order-' + slug);
+    pic.setAttribute('href', '/order#order-' + slug);
     pic.setAttribute('aria-label', 'Order the ' + name + ' cake');
     next.onload = function () {
       picImg.classList.add('is-swap');

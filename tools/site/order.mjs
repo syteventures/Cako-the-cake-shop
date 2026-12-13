@@ -2,7 +2,7 @@
 // The slip markup lives here (tools/partials/slip.html is no longer used).
 // Styles: assets/css/src/20-pages.css (desk, slip, preview, ocake, bubble, acts, ohow, opd, ocare, ofaq).
 // Behaviour: assets/js/site.js (live piping, the WhatsApp message, validation, pre-selection, the phone bar).
-import { CAKES, icon, live, part } from './data.mjs';
+import { CAKES, icon, live, part, crumbs } from './data.mjs';
 import { CAT_NAMES, WA_ORDER, TEL, PHONE_TEXT, faqList, faqJsonLd } from './content.mjs';
 import { page } from './shell.mjs';
 
@@ -13,7 +13,7 @@ const SIZES = [['half', '½ kg', '4 to 6'], ['1', '1 kg', '8 to 10'], ['15', '1.
 const DEFAULT_SIZE = '1';
 
 const cakeOptions = GROUPS.map((k) => `<optgroup label="${CAT_NAMES[k]}">
-                ${CAKES.filter((c) => c[2] === k).map((c) => `<option value="${c[0]}" data-f="${k}" data-p="${c[4]} ${c[5]}">${c[1]}</option>`).join('\n                ')}
+                ${CAKES.filter((c) => c[2] === k).map((c) => `<option value="${c[0]}" data-f="${k}">${c[1]}</option>`).join('\n                ')}
               </optgroup>`).join('\n              ');
 
 const radio = (name, id, value, label, extra = '') => `<input type="radio" name="${name}" id="${id}" value="${value}"${extra}><label for="${id}">${label}</label>`;
@@ -147,7 +147,7 @@ export default page({
   title: 'Order a Cake on WhatsApp | Cako Cake, Pune',
   description: 'Choose a cake and size, add the name for the top, and send your order to Cako on WhatsApp. Collect in Bibvewadi till 12 midnight, or ask about delivery.',
   ogTitle: 'Order a Cake on WhatsApp',
-  jsonld: part('jsonld.html') + '\n' + faqJsonLd(ORDER_FAQ),
+  jsonld: part('jsonld.html') + '\n' + faqJsonLd(ORDER_FAQ) + '\n' + crumbs([['Home', 'index.html'], ['Order a cake', 'order.html']]),
   preload: '<link rel="preload" href="assets/fonts/sofia-latin.woff2" as="font" type="font/woff2" crossorigin>\n',
   bodyClass: 'page-order',
   body: `
@@ -187,7 +187,7 @@ export default page({
       <div class="opd__col" data-assumed>
         ${icon('i-shopping-bag')}
         <h3 class="opd__h">Pickup</h3>
-        <p>Collect from the counter at Survey 658/9, Ambika Nagar, Upper Kondhwa Road, Bibvewadi. We’re open every day, 11 am to 12 midnight. Tell us roughly when you’ll come.</p>
+        <p>Collect from the counter at Survey 658/9, Ambika Nagar, Upper Kondhwa Road, Kasat Nagar, Bibvewadi. We’re open every day, 11 am to 12 midnight. Tell us roughly when you’ll come.</p>
       </div>
       <div class="opd__col" data-assumed>
         ${icon('i-bike')}

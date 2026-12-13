@@ -256,7 +256,8 @@
           c.animate([{ opacity: 0, transform: 'translateY(18px) scale(0.97)' }, { opacity: 1, transform: 'none' }], { duration: DUR, easing: EASE });
           return;
         }
-        var dx = a.left - b.left, dy = a.top - b.top;
+        var z = c.currentCSSZoom || 1; // on-screen px -> CSS px under the locked-view zoom
+        var dx = (a.left - b.left) / z, dy = (a.top - b.top) / z;
         if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
         c.animate([{ transform: 'translate(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px)' }, { transform: 'none' }], { duration: DUR, easing: EASE });
       });

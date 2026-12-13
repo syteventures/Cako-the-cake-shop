@@ -115,7 +115,7 @@
 @keyframes pcake-grow { from { scale: 0; } }
 @keyframes pcake-fade { from { opacity: 0; } }
 @keyframes pcake-rise { from { translate: 0 70%; opacity: 0; } }
-@keyframes pcake-lite { from { opacity: 0; transform: scale(.3, 0); } }
+@keyframes pcake-lite { from { opacity: 0; scale: .3 0; } } /* scale, not transform: sharing transform with the flicker kept the flames off the graphics chip (main-thread work every frame) */
 @keyframes pcake-flicker { 40% { transform: scale(.93, 1.07) skewX(2deg); } to { transform: scale(1.03, .96) skewX(-1.5deg); } }
 @keyframes pcake-smoke { from { opacity: .9; } to { opacity: 0; transform: translateY(-1.2em) scale(1.8, 2.2); } }
 
@@ -143,7 +143,10 @@
 .pcake__sl i:nth-child(4) { --g: rgb(var(--sh) / .14), rgb(var(--sh) / .42); }
 .pcake__sl i:nth-child(5) { --g: rgb(var(--sh) / .44), rgb(var(--sh) / .72) 55%, rgb(var(--sh) / .48); }
 
-.pcake__candles { transform: translate(-50%, -104%) translateZ(calc(var(--R) * .3)); }
+.pcake__candles { transform: translate(-50%, -104%) translateZ(calc(var(--R) * .3));
+  /* the box reaches up over the flames: Chrome without a graphics driver (software rendering) clips a 3D layer
+     to its own box, which hid the flames. margin-top undoes the 4% of the padding that the -104% lifts. */
+  padding-top: .75em; margin-top: .03em; }
 .pcake__c::before { top: -.13em; height: .15em; background: #2b1a12; }
 .pcake__c i { /* flame: blue root, white-hot core, amber body, orange tip */
   top: -.66em; width: .2em; height: .5em; margin-left: -.1em; transform-origin: 50% 92%;

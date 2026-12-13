@@ -1,25 +1,25 @@
 // The page shell (brief section 8): head, header, phone menu, footer, phone action bar, scripts.
 import fs from 'node:fs';
 import path from 'node:path';
-import { SITE, DIRECTIONS, icon, part, root } from './data.mjs';
+import { SITE, DIRECTIONS, icon, part, root, cleanPath } from './data.mjs';
 import { WA_ORDER, TEL, PHONE_TEXT, ADDRESS, EMAIL } from './content.mjs';
 
 export const NAV = [['index.html', 'Home'], ['cakes.html', 'Cakes'], ['order.html', 'Order'], ['visit.html', 'Visit'], ['gallery.html', 'Gallery']];
 // header nav (copy deck): Cakes, Occasions, Order, Visit
 const MENU = [['index.html', 'Home'], ['cakes.html', 'Cakes'], ['index.html#occasions', 'Occasions'], ['gallery.html', 'Gallery'], ['order.html', 'Order'], ['visit.html', 'Visit']];
-// only the two faces used above the fold on every page (brief section 3)
-export const FONT_LINKS = `<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400..700;1,400..700&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap">`;
+// only the two faces used above the fold on every page (brief section 3), self-hosted (assets/css/src/00-fonts.css):
+// preload the latin files the first screen uses, so text paints in the right face without waiting for the stylesheet
+export const FONT_LINKS = ['playfair-display-normal-latin', 'playfair-display-italic-latin', 'dm-sans-normal-latin']
+  .map((f) => `<link rel="preload" href="/assets/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`).join('\n');
 
 export const statusPill = (cls = '') => `<p class="status-chip${cls ? ` ${cls}` : ''}"><span class="status-chip__dot" aria-hidden="true"></span><span data-live data-open="Open till 12 tonight" data-closed="Opens at 11 am">Open 11 am to 12 midnight</span></p>`;
 export const motionButton = (cls = '') => `<button class="icon-btn motion-btn${cls ? ` ${cls}` : ''}" type="button" aria-pressed="false" data-motion-toggle><span class="motion-btn__pause">${icon('i-pause', 1)}</span><span class="motion-btn__play">${icon('i-play', 1)}</span><span class="visually-hidden" data-motion-label>Pause motion</span></button>`;
 
-export function page({ file, title, description, body, jsonld = '', preload = '', parts = [], bodyClass = '', ogTitle = '' }) {
+export function page({ file, title, description, body, jsonld = '', preload = '', parts = [], bodyClass = '', ogTitle = '', robots = 'index, follow, max-image-preview:large', ogType = 'website' }) {
   const current = (h) => (h === file ? ' aria-current="page"' : '');
   const nav = MENU.map(([h, t]) => `<li><a href="${h}"${current(h)}>${t}</a></li>`).join('');
   const side = (hs) => hs.map((h) => MENU.find(([x]) => x === h)).map(([h, t]) => `<li><a href="${h}"${current(h)}>${t}</a></li>`).join('');
-  const url = SITE + (file === 'index.html' ? '' : file);
+  const url = SITE + cleanPath(file);
   return `<!doctype html>
 <html lang="en-IN" class="is-open">
 <head>
@@ -29,14 +29,14 @@ export function page({ file, title, description, body, jsonld = '', preload = ''
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${title}</title>
 <meta name="description" content="${description}">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="canonical" href="${url}">
+<meta name="robots" content="${robots}">
+${robots.startsWith('noindex') ? '' : `<link rel="canonical" href="${url}">\n`}
 <meta name="theme-color" content="#211410">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icons/app/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/icons/app/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta property="og:type" content="website">
+<meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="Cako Cake">
 <meta property="og:locale" content="en_IN">
 <meta property="og:url" content="${url}">
@@ -120,13 +120,13 @@ ${body}
     <div class="foot__grid">
       <div class="foot__brand">
         <a class="foot__logo" href="index.html" aria-label="Cako Cake, home"><img src="assets/brand/cako-badge.svg" width="88" height="88" alt="" loading="lazy" decoding="async"></a>
-        <p class="foot__name">Cako Cake Shop</p>
+        <p class="foot__name">Cako Cake</p>
         <address class="foot__address">
           <a href="${DIRECTIONS}" target="_blank" rel="noopener">${ADDRESS}</a>
         </address>
       </div>
       <div class="foot__col"><h2 class="foot__h">Hours</h2><p class="foot__hours"><span>Open every day</span><span>11 am to 12 midnight</span></p>${statusPill()}</div>
-      <div class="foot__col"><h2 class="foot__h" id="foot-pages">Pages</h2><nav aria-labelledby="foot-pages"><ul class="foot__links"><li><a href="cakes.html">Cakes</a></li><li><a href="order.html">Order a cake</a></li><li><a href="visit.html">Visit</a></li><li><a href="${DIRECTIONS}" target="_blank" rel="noopener">Get directions</a></li></ul></nav></div>
+      <div class="foot__col"><h2 class="foot__h" id="foot-pages">Pages</h2><nav aria-labelledby="foot-pages"><ul class="foot__links"><li><a href="cakes.html">Cakes</a></li><li><a href="order.html">Order a cake</a></li><li><a href="visit.html">Visit</a></li><li><a href="blog/index.html"${current('blog/index.html')}>Blog</a></li><li><a href="${DIRECTIONS}" target="_blank" rel="noopener">Get directions</a></li></ul></nav></div>
       <div class="foot__col"><h2 class="foot__h" id="foot-contact">Contact</h2><ul class="foot__links foot__contact" aria-labelledby="foot-contact"><li class="foot__wa"><a class="btn btn--secondary" href="${TEL}">${icon('i-phone')}<span>Call now</span></a></li><li class="foot__wa"><a class="btn btn--primary" href="${WA_ORDER}" target="_blank" rel="noopener">${icon('b-whatsapp', 1)}<span>Chat on WhatsApp</span></a></li>${EMAIL ? `<li class="foot__wa"><a class="btn btn--secondary foot__mail" href="mailto:${EMAIL}">${icon('i-mail')}<span>${EMAIL}</span></a></li>` : ''}</ul></div>
     </div>
     <div class="foot__legal"><p>© ${new Date().getFullYear()} Cako Cake · Bibvewadi, Pune</p><div class="foot__tools"><a class="link" href="#main">Back to top</a><button class="motion-link" type="button" aria-pressed="false" data-motion-toggle><span data-motion-label>Pause motion</span></button></div></div>

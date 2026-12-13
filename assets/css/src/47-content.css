@@ -1,0 +1,82 @@
+/* ---------------------------------------------------------------- content blocks added for search and answer engines
+   qa      questions as visible headings with the answer under them (visit)
+   gtext   the gallery's text about the shop
+   blog    the blog hub (blog/index.html) and the posts (blog/*.html)
+   Only role tokens (02-base.css), so every block follows its section's data-ground. */
+
+.qa { display: grid; border-top: 1px solid var(--gold-hair); margin-bottom: clamp(32px, 4vw, 48px); }
+.qa__item { display: grid; gap: 8px; padding: 22px 0 24px; border-bottom: 1px solid var(--gold-hair); }
+.qa__q { font-family: var(--f-display); font-size: var(--fs-name); line-height: var(--lh-name); font-weight: 600; max-width: 30ch; }
+.qa__a { color: var(--text-2); max-width: 62ch; }
+[data-ground^="paper"] .qa, [data-ground^="paper"] .qa__item { border-color: var(--gold-deep-hair); }
+
+.gtext__title { margin-bottom: clamp(28px, 3.5vw, 44px); }
+.gtext__body { display: grid; gap: 18px; color: var(--text-2); }
+.gtext__body p { max-width: 62ch; }
+.gtext__links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+@media (min-width: 1200px) {
+  .gtext__title { grid-column: 1 / span 5; margin-bottom: 0; }
+  .gtext__body { grid-column: 7 / -1; }
+}
+/* on Visit the headings run straight into the accordion: one hairline between them */
+.vfaq__list .qa { margin-bottom: 0; }
+.vfaq__list .qa + .faq { border-top: 0; }
+
+/* 404 */
+.nf { min-height: 72vh; display: grid; align-content: center; }
+.nf__glow { left: -10vw; width: 70vw; }
+.nf__title { max-width: 12em; }
+.nf__lede { margin-top: clamp(18px, 2.4vw, 28px); }
+.nf__links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: clamp(28px, 3.5vw, 44px); }
+.nf__links .link { display: inline-flex; align-items: center; gap: 8px; }
+.nf__links .icon { width: 18px; height: 18px; }
+
+/* ---- blog: hub (blog/index.html) and posts (blog/*.html) ---- */
+.crumbs ol { display: flex; flex-wrap: wrap; gap: 4px 10px; list-style: none; padding: 0; margin: 0 0 clamp(20px, 2.6vw, 32px); font-size: var(--fs-small); color: var(--text-2); }
+.crumbs li + li::before { content: "/"; margin-right: 10px; color: var(--orn); }
+.crumbs a { color: inherit; text-decoration: underline; }
+.bhero__glow { left: -10vw; width: 70vw; }
+.bhero__title { max-width: 15em; }
+.bhero__lede { margin-top: clamp(18px, 2.4vw, 28px); }
+.bhero__meta { margin-top: 18px; font-size: var(--fs-small); color: var(--text-2); }
+
+.post__wrap { width: min(100% - 2 * var(--gutter), 46rem); margin-inline: auto; }
+.post__fig { aspect-ratio: 3 / 2; margin-bottom: clamp(32px, 4vw, 48px); }
+.post__body > * + * { margin-top: 1.1em; }
+.post__body > h2 { margin-top: 2em; font-family: var(--f-display); font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: var(--tr-h3); }
+.post__body > h2:first-child { margin-top: 0; }
+.post__body > h2 + * { margin-top: 0.7em; }
+.post__body p, .post__body li { max-width: var(--measure); }
+.post__body ul, .post__body ol { padding-left: 1.3em; }
+.post__body li + li { margin-top: 0.5em; }
+.post__body li::marker { color: var(--orn); }
+.post__body a:not(.btn) { text-decoration: underline; }
+.post__body .qa { margin-bottom: 0; }
+.post__addr { font-family: var(--f-display); font-size: var(--fs-name); line-height: var(--lh-name); }
+.post__msg { padding: 18px 22px; border-left: 2px solid var(--orn); background: var(--paper-2); border-radius: 0 var(--r-paper) var(--r-paper) 0; }
+.post__cake { width: min(100%, 360px); aspect-ratio: 4 / 5; }
+
+.pcakes { display: grid; gap: 0; border-top: 1px solid var(--gold-deep-hair); }
+.pcakes__item { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 18px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--gold-deep-hair); }
+.pcakes__item img { width: 96px; height: 120px; object-fit: cover; border-radius: var(--r-photo); }
+.pcakes__name { font-family: var(--f-display); font-size: var(--fs-name); line-height: var(--lh-name); font-weight: 600; }
+.pcakes__desc { color: var(--text-2); margin-top: 2px; }
+.pcakes__link { display: inline-block; margin-top: 6px; font-size: var(--fs-small); }
+
+.post__cta { display: grid; gap: 14px; justify-items: start; margin-top: clamp(44px, 5.5vw, 72px); padding: clamp(24px, 3.4vw, 40px); border-radius: var(--r-paper); }
+.post__cta-t { font-family: var(--f-display); font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: var(--tr-h3); }
+.post__cta p { color: var(--text-2); max-width: var(--measure); }
+.post__cta .post__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 6px; color: var(--text); }
+
+.blist { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(36px, 4vw, 48px) var(--gap); margin-top: clamp(28px, 3.5vw, 44px); }
+@media (min-width: 768px) { .blist { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .blist { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.bcard { position: relative; display: grid; gap: 10px; align-content: start; }
+.bcard__fig { aspect-ratio: 4 / 3; margin-bottom: 8px; }
+.bcard__t { font-family: var(--f-display); font-size: var(--fs-name); line-height: var(--lh-name); font-weight: 600; }
+.bcard__t a { text-decoration: none; }
+.bcard__t a::after { content: ""; position: absolute; inset: 0; }
+.bcard:hover .bcard__t a, .bcard__t a:focus-visible { text-decoration: underline; }
+.bcard__d { color: var(--text-2); }
+.bcard__meta { font-size: var(--fs-small); color: var(--text-2); }
+.bmore__all { margin-top: clamp(28px, 3.5vw, 44px); }

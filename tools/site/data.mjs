@@ -4,36 +4,45 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-export const part = (f) => fs.readFileSync(path.join(root, 'tools/partials', f), 'utf8');
-export const SITE = 'https://cako-the-cake-shop.vercel.app/'; // live address; change here when a custom domain is bought
+export const SITE = 'https://cako-cake.in/'; // live address (Cloudflare Pages); every canonical, og:url, sitemap and JSON-LD URL starts here
+// partials may write {{SITE}} where the live address goes (tools/partials/jsonld.html)
+export const part = (f) => fs.readFileSync(path.join(root, 'tools/partials', f), 'utf8').replaceAll('{{SITE}}', SITE);
+// the public path of a generated file: Cloudflare Pages serves "cakes.html" at /cakes and "blog/index.html" at /blog/
+export const cleanPath = (file) => file.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
+// BreadcrumbList JSON-LD from [name, file] pairs, home first: crumbs([['Home', 'index.html'], ['Cakes', 'cakes.html']])
+export const crumbs = (list) => `<script type="application/ld+json">${JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: list.map(([name, file], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + cleanPath(file) })),
+})}</script>`;
 export const PHONE = '+918446966779';
 export const DIRECTIONS = 'https://www.google.com/maps/dir/?api=1&amp;destination=Cako+Cake&amp;destination_place_id=ChIJoXZOdifrwjsRGWtERyUqq4A';
 export const ZOMATO = 'https://www.zomato.com/pune/kekiz-the-cake-shop-2-bibvewadi';
 
-// The shop's own cakes. Names describe the photo; prices are demo values the owner confirms (data-assumed).
+// The shop's own cakes: [slug, name, category, description]. Names describe the photo. No prices: the shop sends
+// today's price on WhatsApp for each order, and the site never shows or stores invented ones.
 export const CAKES = [
-  ['red-velvet-heart', 'Red velvet heart', 'celebration', 'Red velvet sponge, cream cheese cream, chocolate hearts', 520, 980],
-  ['chocolate-truffle', 'Chocolate truffle', 'chocolate', 'Glossy dark ganache, cherries and chocolate shards', 480, 900],
-  ['black-forest', 'Black forest', 'chocolate', 'Chocolate sponge, whipped cream, cherries and curls', 400, 750],
-  ['rasmalai', 'Rasmalai', 'classic', 'Saffron cream, almond slivers and rasmalai', 520, 980],
-  ['pineapple', 'Pineapple', 'fruit', 'Fresh cream, pineapple and glazed cherries', 380, 700],
-  ['butterscotch', 'Butterscotch', 'classic', 'Caramel cream with butterscotch crunch and almonds', 420, 780],
-  ['black-and-white-drip', 'Black & white drip', 'chocolate', 'White cream, dark drip, white chocolate fan', 520, 980],
-  ['strawberry-butterfly', 'Butterfly celebration', 'celebration', 'Strawberry cream with golden butterflies', 550, 1050],
-  ['choco-zebra', 'Choco zebra', 'chocolate', 'Dark ganache piped with a white web', 460, 880],
-  ['dark-chocolate-flake', 'Dark chocolate flake', 'chocolate', 'Covered in dark chocolate flakes', 480, 900],
-  ['choco-vanilla', 'Choco vanilla', 'chocolate', 'Chocolate and vanilla lattice with a cream border', 440, 840],
-  ['choco-nut-crunch', 'Choco nut crunch', 'chocolate', 'Chocolate cream with roasted nut crunch', 500, 950],
-  ['mango', 'Mango', 'fruit', 'Mango cream with white rosettes', 420, 800],
-  ['mango-swirl', 'Mango swirl', 'fruit', 'Swirled mango cream with almonds', 420, 800],
-  ['strawberry-rose', 'Strawberry rose', 'fruit', 'Strawberry cream finished with a chocolate rose', 420, 800],
-  ['strawberry-cream', 'Strawberry cream', 'fruit', 'Light strawberry cream and sponge', 400, 760],
-  ['fruit-and-nut', 'Fruit & nut', 'fruit', 'Vanilla cream, tutti frutti and almonds', 450, 860],
-  ['white-forest', 'White forest', 'fruit', 'White chocolate shavings, cream and cherries', 420, 800],
-  ['vanilla-swirl', 'Vanilla swirl', 'classic', 'Vanilla cream with a chocolate swirl', 380, 720],
-  ['vanilla-sprinkle', 'Vanilla sprinkle', 'classic', 'Vanilla cream, chocolate lace and sprinkles', 380, 720],
-  ['caramel-nut', 'Caramel nut', 'classic', 'Fresh cream topped with caramelised nuts', 460, 880],
-  ['almond-white-chocolate', 'Almond white chocolate', 'classic', 'White chocolate, almonds and cream', 480, 900],
+  ['red-velvet-heart', 'Red velvet heart', 'celebration', 'Red velvet sponge, cream cheese cream, chocolate hearts'],
+  ['chocolate-truffle', 'Chocolate truffle', 'chocolate', 'Glossy dark ganache, cherries and chocolate shards'],
+  ['black-forest', 'Black forest', 'chocolate', 'Chocolate sponge, whipped cream, cherries and curls'],
+  ['rasmalai', 'Rasmalai', 'classic', 'Saffron cream, almond slivers and rasmalai'],
+  ['pineapple', 'Pineapple', 'fruit', 'Fresh cream, pineapple and glazed cherries'],
+  ['butterscotch', 'Butterscotch', 'classic', 'Caramel cream with butterscotch crunch and almonds'],
+  ['black-and-white-drip', 'Black & white drip', 'chocolate', 'White cream, dark drip, white chocolate fan'],
+  ['strawberry-butterfly', 'Butterfly celebration', 'celebration', 'Strawberry cream with golden butterflies'],
+  ['choco-zebra', 'Choco zebra', 'chocolate', 'Dark ganache piped with a white web'],
+  ['dark-chocolate-flake', 'Dark chocolate flake', 'chocolate', 'Covered in dark chocolate flakes'],
+  ['choco-vanilla', 'Choco vanilla', 'chocolate', 'Chocolate and vanilla lattice with a cream border'],
+  ['choco-nut-crunch', 'Choco nut crunch', 'chocolate', 'Chocolate cream with roasted nut crunch'],
+  ['mango', 'Mango', 'fruit', 'Mango cream with white rosettes'],
+  ['mango-swirl', 'Mango swirl', 'fruit', 'Swirled mango cream with almonds'],
+  ['strawberry-rose', 'Strawberry rose', 'fruit', 'Strawberry cream finished with a chocolate rose'],
+  ['strawberry-cream', 'Strawberry cream', 'fruit', 'Light strawberry cream and sponge'],
+  ['fruit-and-nut', 'Fruit & nut', 'fruit', 'Vanilla cream, tutti frutti and almonds'],
+  ['white-forest', 'White forest', 'fruit', 'White chocolate shavings, cream and cherries'],
+  ['vanilla-swirl', 'Vanilla swirl', 'classic', 'Vanilla cream with a chocolate swirl'],
+  ['vanilla-sprinkle', 'Vanilla sprinkle', 'classic', 'Vanilla cream, chocolate lace and sprinkles'],
+  ['caramel-nut', 'Caramel nut', 'classic', 'Fresh cream topped with caramelised nuts'],
+  ['almond-white-chocolate', 'Almond white chocolate', 'classic', 'White chocolate, almonds and cream'],
 ];
 export const CATS = [['all', 'All cakes'], ['chocolate', 'Chocolate'], ['fruit', 'Fruit & cream'], ['classic', 'Classics'], ['celebration', 'Celebration']];
 export const FEATURED = ['red-velvet-heart', 'chocolate-truffle', 'black-forest', 'rasmalai', 'pineapple', 'butterscotch', 'black-and-white-drip', 'strawberry-butterfly'];
@@ -43,7 +52,6 @@ export const icon = (id, solid) => `<svg class="icon ${solid ? 'icon--solid' : '
 export const veg = '<svg class="veg" aria-hidden="true"><use href="#i-veg"/></svg>';
 export const img = (slug, alt, sizes, eager) =>
   `<img src="assets/img/cakes/${slug}-480.webp" srcset="assets/img/cakes/${slug}-480.webp 480w, assets/img/cakes/${slug}-900.webp 900w" sizes="${sizes}" width="900" height="1125" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
-export const price = (c) => `<p class="band__prices" data-assumed><span><small>½ kg</small> <b>₹${c[4]}</b></span><span><small>1 kg</small> <b>₹${c[5].toLocaleString('en-IN')}</b></span></p>`;
 export const live = (cls = '', open = 'Open now, till 12 midnight (&lt;strong&gt;{left}&lt;/strong&gt; left)') => `<p class="live ${cls}"><span class="live__dot" aria-hidden="true"></span><span data-live data-open="${open}" data-closed="Closed now, opens at 11 am (&lt;strong&gt;{until}&lt;/strong&gt; to go)">Open every day, 11 am to 12 midnight.</span></p>`;
 export const hoursLine = (full = true) => `<div class="hours" data-hours role="img" data-aria="Open every day from 11 am to 12 midnight." data-open="Now {time}" data-closed="Opens 11 am" aria-label="Open every day from 11 am to 12 midnight.">
         <div class="hours__track"><div class="hours__ticks" aria-hidden="true"></div><div class="hours__fill"></div><div class="hours__now"></div><span class="hours__label" data-hours-label aria-hidden="true"></span></div>
@@ -54,7 +62,6 @@ export const cakeCard = (c) => `<article class="cake" data-cat="${c[2]}" id="cak
           <div class="band">
             <h3 class="band__name">${veg}${c[1]}</h3>
             <p class="band__desc">${c[3]}.</p>
-            ${price(c)}
             <a class="link-act" href="order.html#order-${c[0]}">Order this cake</a>
           </div>
         </article>`;

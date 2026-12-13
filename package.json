@@ -11,6 +11,7 @@
     "preview": "vite preview"
   },
   "devDependencies": {
+    "postcss": "^8.5.32",
     "vite": "^5.4.11"
   },
   "dependencies": {

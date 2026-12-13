@@ -2,7 +2,7 @@
  *
  *   turntable(cakes, manifest, opts)  ->  HTML string      [data-turntable]
  *
- *   cakes     array of [slug, name, category, description, halfKgPrice, oneKgPrice] in display order
+ *   cakes     array of [slug, name, category, description] in display order
  *             (the eight counter favourites first, then the rest; 8 to 22 cakes all work).
  *   manifest  assets/img/cut/manifest.json (array of { slug, cakeColor, ... } or an object keyed by slug).
  *             Optional: when left out it is read from disk next to the site.
@@ -13,15 +13,18 @@
  *   assets/css/parts/turntable.css      (tools/build-pages.mjs bundles it into site.css)
  *   <script src="assets/js/parts/turntable.js" defer></script>   (self-initialising; CakoParts.turntable.init(root))
  *
- * Without JavaScript the markup is a horizontal scroll-snap row: every cake with its own caption, prices and order
+ * Without JavaScript the markup is a horizontal scroll-snap row: every cake with its own caption and order
  * link. The script turns it into the turntable, the paper place-card (a tabpanel) and the controls, which ship
  * `hidden` so nothing half-built ever shows.
+ *
+ * Each cake is a plain <div> (not <figure>): the script makes the list a tablist and every item presentational,
+ * and a <figure> would keep its own role between the tablist and its tabs (axe aria-required-children/-parent).
  *
  * Placement: put it inside the section's .wrap, under the heading. The section should clip sideways
  * (.sec already has overflow-x: clip): on phones the stage bleeds to the screen edges.
  *
- * Facts used: the cake names, descriptions, categories and demo prices from tools/site/data.mjs. Prices are
- * labelled "Demo price" and carry data-assumed.
+ * Facts used: the cake names, descriptions and categories from tools/site/data.mjs. No prices: the shop
+ * confirms the price on WhatsApp, so none are written into the page (not even hidden ones).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -31,11 +34,6 @@ const FEATURED = ['red-velvet-heart', 'chocolate-truffle', 'black-forest', 'rasm
 const CAT_NAMES = { chocolate: 'Chocolate', fruit: 'Fruit & cream', classic: 'Classics', celebration: 'Celebration' };
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const inr = (n) => {
-  const s = String(Math.round(Number(n) || 0));
-  if (s.length <= 3) return '₹' + s;
-  return '₹' + s.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + s.slice(-3); // Indian grouping: 1,050 / 1,05,000
-};
 const hTag = (level) => `h${Math.min(6, Math.max(2, level | 0 || 3))}`;
 
 /** manifest.json from disk: next to this file in tools/site/parts/, or from the work folder's demos/. */
@@ -62,7 +60,7 @@ const ICON = {
 };
 
 /**
- * @param {Array<[string,string,string,string,number,number]>} cakes
+ * @param {Array<[string,string,string,string]>} cakes
  * @param {object|Array} [manifest]
  * @param {object} [opts]
  */
@@ -81,26 +79,24 @@ export function turntable(cakes, manifest, opts = {}) {
   const H = hTag(level);
   const n = list.length;
   const pad = (k) => String(k).padStart(2, '0');
-  const first = list[0] || ['', '', '', '', 0, 0];
+  const first = list[0] || ['', '', '', ''];
 
   const cut = (slug) =>
     `<img class="tt__img" src="assets/img/cut/${slug}-480.webp" srcset="assets/img/cut/${slug}-240.webp 240w, assets/img/cut/${slug}-480.webp 480w, assets/img/cut/${slug}-960.webp 960w" sizes="${sizes}" width="960" height="960" alt="" loading="lazy" decoding="async" draggable="false">`;
 
-  const item = ([slug, name, cat, desc, half, kg]) => {
+  const item = ([slug, name, cat, desc]) => {
     const color = (mf[slug] && mf[slug].cakeColor) || '#c6a26b';
     const isFav = fav.has(slug);
-    return `<li class="tt__item" data-slug="${esc(slug)}" data-color="${esc(color)}" data-half="${Number(half) || 0}" data-kg="${Number(kg) || 0}"${isFav ? ' data-fav' : ''}>
-          <figure class="tt__fig">
+    return `<li class="tt__item" data-slug="${esc(slug)}" data-color="${esc(color)}"${isFav ? ' data-fav' : ''}>
+          <div class="tt__fig">
             <div class="tt__cake"><span class="tt__shadow" aria-hidden="true"></span><span class="tt__lift">${cut(slug)}</span></div>
-            <figcaption class="tt__cap">
+            <div class="tt__cap">
               <p class="tt__meta"><span class="tt__cat">${esc(CAT_NAMES[cat] || cat)}</span>${isFav ? '<span class="tt__fav">Counter favourite</span>' : ''}</p>
               <${H} class="tt__name">${esc(name)}</${H}>
               <p class="tt__desc">${esc(desc)}.</p>
-              <dl class="tt__prices" data-assumed><div><dt>½ kg</dt><dd>${inr(half)}</dd></div><div><dt>1 kg</dt><dd>${inr(kg)}</dd></div></dl>
-              
               <a class="tt__order" href="order.html#order-${esc(slug)}">Order this cake<span class="tt-sr">: ${esc(name)}</span></a>
-            </figcaption>
-          </figure>
+            </div>
+          </div>
         </li>`;
   };
 
@@ -130,11 +126,6 @@ export function turntable(cakes, manifest, opts = {}) {
         </div>
         <${H} class="tt__k-name" data-k="name">${esc(first[1])}</${H}>
         <p class="tt__k-desc" data-k="desc">${esc(first[3])}.</p>
-        <dl class="tt__k-prices" data-assumed>
-          <div><dt>½ kg</dt><dd><span class="tt-sr" data-k="half-sr">${inr(first[4])}</span><span class="tt__odo" aria-hidden="true" data-k="half">${inr(first[4])}</span></dd></div>
-          <div><dt>1 kg</dt><dd><span class="tt-sr" data-k="kg-sr">${inr(first[5])}</span><span class="tt__odo" aria-hidden="true" data-k="kg">${inr(first[5])}</span></dd></div>
-        </dl>
-        
         <a class="tt__k-order" data-k="order" href="order.html#order-${esc(first[0])}">Order this cake<span class="tt-sr" data-k="order-sr">: ${esc(first[1])}</span></a>
       </div>
       <p class="tt-sr" aria-live="polite" aria-atomic="true" data-tt-live></p>

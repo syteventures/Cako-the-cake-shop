@@ -45,10 +45,11 @@
     onScroll();
   }
 
-  /* ---------------------------------------------------------------- things that move on their own rest off screen */
+  /* ---------------------------------------------------------------- things that move on their own rest off screen: every
+     section too, so the balloons, doodles and notes far down the page stop repainting while nobody can see them */
   if ('IntersectionObserver' in window) {
     var off = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('is-offscreen', !e.isIntersecting); }); }, { rootMargin: '80px 0px' });
-    document.querySelectorAll('.hero__stage, .ticker, .close__count').forEach(function (el) { off.observe(el); });
+    document.querySelectorAll('.hero__stage, .ticker, .close__count, main > *, body > footer').forEach(function (el) { off.observe(el); });
   }
 
   /* ---------------------------------------------------------------- the ticker is a still line without motion */
@@ -124,7 +125,7 @@
     var track = ticker && ticker.querySelector('.ticker__track');
     if (track) {
       var x = 0, dir = 1, boost = 0, hold = false, width = 0;
-      var measure = function () { var l = track.querySelector('.ticker__list'); width = l ? l.getBoundingClientRect().width : 0; };
+      var measure = function () { var l = track.querySelector('.ticker__list'); width = l ? l.getBoundingClientRect().width / (l.currentCSSZoom || 1) : 0; /* CSS px under the locked-view zoom */ };
       measure(); window.addEventListener('resize', measure);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
       ticker.addEventListener('pointerenter', function () { hold = true; });

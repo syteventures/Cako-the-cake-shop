@@ -185,7 +185,7 @@
       var it = {
         li: li, i: i, slug: li.getAttribute('data-slug') || '', name: txt('.tt__name'), cat: txt('.tt__cat'),
         fav: txt('.tt__fav'), desc: txt('.tt__desc'), half: +li.getAttribute('data-half') || 0, kg: +li.getAttribute('data-kg') || 0,
-        href: order ? order.getAttribute('href') : 'order.html',
+        href: order ? order.getAttribute('href') : '/order',
         tint: tintOf(li.getAttribute('data-color'), ground, text2),
         on: true, tf: '', z: -1, a: -1, dim: -1, hit: true,
       };
@@ -249,7 +249,9 @@
     var fitW = -1;
     function fitCard(force) {
       if (!card || !card.offsetWidth) return;
-      var w = card.getBoundingClientRect().width;
+      // laptop/PC locked view zooms the page: on-screen sizes are divided by the zoom to get CSS px
+      var z = card.currentCSSZoom || 1;
+      var w = card.getBoundingClientRect().width / z;
       if (!force && Math.abs(w - fitW) < 0.5) return;
       fitW = w;
       var probe = card.cloneNode(true);
@@ -265,7 +267,7 @@
         if (ds) ds.textContent = it.desc;
         if (ct) ct.textContent = it.cat;
         if (fv) fv.textContent = it.fav;
-        max = Math.max(max, probe.getBoundingClientRect().height);
+        max = Math.max(max, probe.getBoundingClientRect().height / z);
       });
       el.removeChild(probe);
       card.style.minHeight = Math.ceil(max) + 'px';
@@ -326,9 +328,9 @@
       st.setProperty('--tt-grx', px(Math.max(40, Math.min(1.45 * S, G.cx - 1))));
       st.setProperty('--tt-gry', px(Math.max(40, Math.min(1.0 * S, gy - 1, h - gy - 1))));
       if (sky) {
-        var hr = host.getBoundingClientRect(), sr = stage.getBoundingClientRect();
-        sky.style.setProperty('--tt-sky-x', px(sr.left - hr.left + G.cx));
-        sky.style.setProperty('--tt-sky-y', px(sr.top - hr.top + G.hz + G.H * 0.62));
+        var hr = host.getBoundingClientRect(), sr = stage.getBoundingClientRect(), hz = host.currentCSSZoom || 1; // on-screen px -> CSS px
+        sky.style.setProperty('--tt-sky-x', px((sr.left - hr.left) / hz + G.cx));
+        sky.style.setProperty('--tt-sky-y', px((sr.top - hr.top) / hz + G.hz + G.H * 0.62));
         sky.style.setProperty('--tt-sky-rx', px(Math.max(520, w * 0.95)));
         sky.style.setProperty('--tt-sky-ry', px(Math.max(420, h * 1.05)));
       }
@@ -493,31 +495,33 @@
     }
 
     /* ---- drag and swipe, with inertia and snap */
+    // pointer positions in the stage's CSS px (the laptop/PC locked view zooms the page)
+    var ex = function (e) { return e.clientX / (stage.currentCSSZoom || 1); }, ey = function (e) { return e.clientY / (stage.currentCSSZoom || 1); };
     var drag = { down: false, on: false, id: null, x0: 0, y0: 0, p0: 0, pts: [], just: false };
     stage.addEventListener('pointerdown', function (e) {
       if ((e.pointerType === 'mouse' && e.button !== 0) || n < 2) return;
-      drag.down = true; drag.on = false; drag.id = e.pointerId; drag.x0 = e.clientX; drag.y0 = e.clientY;
-      drag.pts = [{ x: e.clientX, t: e.timeStamp || now() }];
+      drag.down = true; drag.on = false; drag.id = e.pointerId; drag.x0 = ex(e); drag.y0 = ey(e);
+      drag.pts = [{ x: ex(e), t: e.timeStamp || now() }];
     });
     stage.addEventListener('pointermove', function (e) {
       if (!drag.down || e.pointerId !== drag.id) return;
-      var dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+      var dx = ex(e) - drag.x0, dy = ey(e) - drag.y0;
       if (!drag.on) {
         if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
         if (Math.abs(dy) > Math.abs(dx)) { drag.down = false; return; } // an up-down gesture: the page scrolls
         drag.on = true; holds.drag = true; userHold = true;
         cancelTimer(); syncTimer();
         try { stage.setPointerCapture(e.pointerId); } catch (err) { /* old browsers */ }
-        tw = null; drag.p0 = pos; drag.x0 = e.clientX;
+        tw = null; drag.p0 = pos; drag.x0 = ex(e);
         el.classList.add('is-dragging');
         kick();
       }
-      pos = drag.p0 - (e.clientX - drag.x0) / G.px;
+      pos = drag.p0 - (ex(e) - drag.x0) / G.px;
       var t = e.timeStamp || now();
-      drag.pts.push({ x: e.clientX, t: t });
+      drag.pts.push({ x: ex(e), t: t });
       while (drag.pts.length > 2 && t - drag.pts[0].t > 100) drag.pts.shift();
       var idx = mod(Math.round(pos), n);
-      if (idx !== active) select(idx, e.clientX < drag.pts[0].x ? 1 : -1, {});
+      if (idx !== active) select(idx, ex(e) < drag.pts[0].x ? 1 : -1, {});
     });
     function release(e) {
       if (!drag.down || (e && e.pointerId !== drag.id)) return;

@@ -18,7 +18,9 @@
 
   /* ================================================================ 1. midnight clock */
 
-  var PIN_MQ = '(min-width: 1200px) and (min-height: 860px)';
+  // laptops/PCs get the locked 1920 x 928 layout (tools/site/lock-css.mjs), which is always the pinned one
+  var LOCK_MQ = '(min-width: 1024px) and (hover: hover) and (pointer: fine)';
+  var PIN_MQ = LOCK_MQ + ', (min-width: 1200px) and (min-height: 860px)';
   var SIDE_MQ = '(min-width: 960px) and (max-width: 1199.98px), (min-width: 1200px) and (max-height: 859.98px)';
   var STACK_MQ = '(max-width: 959.98px)';
   var HOLD = 0.84; // pinned: the last part of the scroll rests at midnight, candle lit
@@ -121,27 +123,49 @@
       var state = { p: 0 };
       // pin: desktop, the section holds still while the hands sweep (130% of a screen of scroll).
       // side: wide but short screens, no pin. stack: phones, no pin; the sweep ends while the 12 is still in view.
+      // pin is done with CSS sticky inside a taller wrapper, not ScrollTrigger's pin: ScrollTrigger mixes on-screen and
+      // CSS pixels, which breaks under the zoom of the laptop/PC locked view (tools/site/lock-css.mjs).
+      var wrap = null;
+      var sizeWrap = function () {
+        var z = el.currentCSSZoom || 1;
+        // 130% of a screen of scroll; the locked view's screen is 928 CSS px tall
+        var screen = W.matchMedia(LOCK_MQ).matches ? 928 : W.innerHeight / z;
+        wrap.style.height = el.getBoundingClientRect().height / z + 1.3 * screen + 'px';
+      };
       var build = function (mode) {
         var hold = mode === 'pin' ? HOLD : 0.92;
         setFollow(mode !== 'stack');
         state.p = 0;
         render(0);
+        if (mode === 'pin') {
+          wrap = document.createElement('div');
+          wrap.className = 'mclock-pin';
+          el.parentNode.insertBefore(wrap, el);
+          wrap.appendChild(el);
+          el.style.position = 'sticky';
+          el.style.top = '0';
+          sizeWrap();
+        }
         gsap.to(state, {
           p: 1,
           ease: 'none',
           onUpdate: function () { render(state.p, hold); },
           scrollTrigger: mode === 'pin'
-            ? { trigger: el, start: 'top top', end: '+=130%', pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true }
+            ? { trigger: wrap, start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true, onRefreshInit: sizeWrap }
             : mode === 'side'
               ? { trigger: el, start: 'top 70%', end: 'bottom 85%', scrub: 0.6, invalidateOnRefresh: true }
               : { trigger: dial, start: 'top 88%', end: 'top 24%', scrub: 0.6, invalidateOnRefresh: true }
         });
         if (ST.sort) ST.sort(); // keep refresh order = page order, whatever order scripts created triggers in
+        if (wrap) return function () { // undo the wrapper when the screen stops being "pin" sized
+          wrap.parentNode.insertBefore(el, wrap); wrap.remove(); wrap = null;
+          el.style.position = ''; el.style.top = '';
+        };
       };
       if (gsap.matchMedia) {
         gsap.matchMedia().add({ pin: PIN_MQ, side: SIDE_MQ, stack: STACK_MQ }, function (ctx) {
           var c = ctx.conditions;
-          build(c.pin ? 'pin' : c.side ? 'side' : 'stack');
+          return build(c.pin ? 'pin' : c.side ? 'side' : 'stack');
         });
       } else {
         build(W.matchMedia(PIN_MQ).matches ? 'pin' : W.matchMedia(STACK_MQ).matches ? 'stack' : 'side');

@@ -14,7 +14,7 @@ import { balloons } from './parts/balloons.mjs';
 import { turntable } from './parts/turntable.mjs';
 import { midnightClock, hoursDial, sizeGuide } from './parts/midnight.mjs';
 
-const HOME_FAQ = ['F1', 'F2', 'F4', 'F5', 'F6'];
+const HOME_FAQ = ['F11', 'F12', 'F1', 'F2', 'F4', 'F5', 'F6'];
 const head = (id, title, lede = '', rise = false) => `<header class="sec__head">
         <h2 class="h2" id="${id}-title"${rise ? ' data-rise' : ''}>${title}</h2>
         ${lede ? `<p class="lede">${lede}</p>` : ''}
@@ -47,9 +47,9 @@ const candles = (cls = '') => `<span class="candles${cls ? ` ${cls}` : ''}" aria
 
 export default page({
   file: 'index.html',
-  title: 'Cako Cake in Bibvewadi, Pune | Open till Midnight',
-  description: 'Vegetarian-only cake shop on Upper Kondhwa Road, Bibvewadi, Pune. Open every day, 11 am to 12 midnight, with home delivery, takeaway and seats inside.',
-  ogTitle: 'Cako Cake in Bibvewadi, Pune',
+  title: 'Cake Shop in Bibvewadi, Upper Kondhwa Rd | Cako Cake',
+  description: 'Cako Cake is a vegetarian-only cake shop on Upper Kondhwa Road, Bibvewadi (Bibwewadi), Pune. Open every day, 11 am to 12 midnight. Order on WhatsApp.',
+  ogTitle: 'Cako Cake, a cake shop in Bibvewadi, Pune',
   jsonld: part('jsonld.html') + '\n' + faqJsonLd(HOME_FAQ),
   parts: ['photocake', 'turntable', 'midnight', 'home'],
   bodyClass: 'page-home',

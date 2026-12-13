@@ -6,7 +6,7 @@ export const WA = 'https://wa.me/918446966779';
 export const TEL = 'tel:+918446966779';
 export const PHONE_TEXT = '+91 84469 66779';
 export const EMAIL = 'sanaaikh@gmail.com'; // the shop's email; the footer Contact column shows it only when this is filled in
-export const ADDRESS = 'Survey 658/9, Ambika Nagar, Upper Kondhwa Road, Bibvewadi, Pune 411037';
+export const ADDRESS = 'Survey 658/9, Ambika Nagar, Upper Kondhwa Road, Kasat Nagar, Bibvewadi, Pune 411037';
 export const waText = (t) => `${WA}?text=${encodeURIComponent(t)}`;
 export const WA_ORDER = waText('Hello Cako, I\'d like to order a cake.');
 export const WA_CUSTOM = waText('Hello Cako, I\'d like to ask about a custom cake.\nDate:\nPeople:\nFlavour:\nI\'ll send a reference photo next.');
@@ -15,32 +15,32 @@ export const inr = (n) => '₹' + Number(n).toLocaleString('en-IN');
 export const CAT_NAMES = { chocolate: 'Chocolate', fruit: 'Fruit & cream', classic: 'Classics', celebration: 'Celebration' };
 export const catCount = (k) => CAKES.filter((c) => c[2] === k).length;
 
-// alt text, word for word from the copy deck
+// alt text from the copy deck; each cake's alt starts with its name as the site lists it (tools/site/data.mjs)
 export const ALT = {
-  'red-velvet-heart': 'Heart-shaped red velvet cake with white cream rosettes and chocolate hearts, on a gold board.',
-  'chocolate-truffle': 'Chocolate truffle cake in glossy dark ganache with red cherries and chocolate shards, on a gold board.',
+  'red-velvet-heart': 'Red velvet heart cake, heart-shaped, with white cream rosettes and chocolate hearts, on a gold board.',
+  'chocolate-truffle': 'Chocolate truffle cake in glossy dark ganache, with red cherries and chocolate shards, on a gold board.',
   'black-forest': 'Black forest cake covered in chocolate curls, with cream rosettes and red cherries, on a gold board.',
   rasmalai: 'Rasmalai cake in saffron-yellow cream with almond slivers, on the shop counter.',
   pineapple: 'Pineapple cake in yellow cream with glazed cherries and chocolate dots, on a gold board.',
   butterscotch: 'Butterscotch cake in caramel cream with butterscotch crunch, almonds and cream rosettes, on a gold board.',
-  'black-and-white-drip': 'White cream cake with a dark chocolate drip and a white chocolate fan, on a gold board.',
-  'strawberry-butterfly': 'Pink strawberry cream cake with golden butterflies, on the shop counter.',
-  'choco-zebra': 'Dark ganache cake piped with a white spiral web, on a gold board.',
-  'dark-chocolate-flake': 'Round cake covered in dark chocolate flakes, on a gold board.',
-  'choco-vanilla': 'Chocolate and vanilla cake with a chocolate lattice, a white cream border and a white chocolate fan, on a gold board.',
-  'choco-nut-crunch': 'Chocolate cake topped with roasted nut crunch, on the shop counter.',
+  'black-and-white-drip': 'Black and white drip cake: white cream, a dark chocolate drip and a white chocolate fan, on a gold board.',
+  'strawberry-butterfly': 'Butterfly celebration cake in pink strawberry cream with golden butterflies, on the shop counter.',
+  'choco-zebra': 'Choco zebra cake in dark ganache, piped with a white spiral web, on a gold board.',
+  'dark-chocolate-flake': 'Dark chocolate flake cake, round and covered in dark chocolate flakes, on a gold board.',
+  'choco-vanilla': 'Choco vanilla cake with a chocolate lattice, a white cream border and a white chocolate fan, on a gold board.',
+  'choco-nut-crunch': 'Choco nut crunch cake topped with roasted nut crunch, on the shop counter.',
   mango: 'Mango cake in ridged mango cream with a white rosette, on the shop counter.',
-  'mango-swirl': 'Mango cake with swirled yellow cream and almonds, on the shop counter.',
-  'strawberry-rose': 'Pink strawberry cream cake finished with a chocolate rose, on the shop counter.',
-  'strawberry-cream': 'Light pink strawberry cream cake, on the shop counter.',
-  'fruit-and-nut': 'White cream cake with tutti frutti and almonds, on the shop counter.',
+  'mango-swirl': 'Mango swirl cake with swirled yellow cream and almonds, on the shop counter.',
+  'strawberry-rose': 'Strawberry rose cake in pink strawberry cream, finished with a chocolate rose, on the shop counter.',
+  'strawberry-cream': 'Strawberry cream cake in light pink cream, on the shop counter.',
+  'fruit-and-nut': 'Fruit and nut cake in white cream with tutti frutti and almonds, on the shop counter.',
   'white-forest': 'White forest cake covered in white chocolate shavings, with cream rosettes and cherries, on a gold board.',
-  'vanilla-swirl': 'Vanilla cream cake with a chocolate swirl on top, on the shop counter.',
-  'vanilla-sprinkle': 'Vanilla cake with chocolate lace, sprinkles and chocolate pieces, on a gold board.',
-  'caramel-nut': 'Cream cake topped with caramelised nuts, on the shop counter.',
-  'almond-white-chocolate': 'White cream cake with almond slivers and white chocolate pieces, on a gold board.',
-  'red-velvet-heart-2': 'Heart-shaped red velvet cake with chocolate hearts, on a gold board.',
-  counter: 'Cakes on glass shelves in Cako\'s display counter.',
+  'vanilla-swirl': 'Vanilla swirl cake in vanilla cream with a chocolate swirl on top, on the shop counter.',
+  'vanilla-sprinkle': 'Vanilla sprinkle cake with chocolate lace, sprinkles and chocolate pieces, on a gold board.',
+  'caramel-nut': 'Caramel nut cake in fresh cream, topped with caramelised nuts, on the shop counter.',
+  'almond-white-chocolate': 'Almond white chocolate cake in white cream with almond slivers and white chocolate pieces, on a gold board.',
+  'red-velvet-heart-2': 'Red velvet heart cake with chocolate hearts, on a gold board.',
+  counter: 'Cakes on glass shelves in the display counter at Cako Cake.',
 };
 
 // transparent cut-out (square canvas, cake bottom-aligned); falls back to the 4:5 photo set when a cut-out is missing
@@ -50,7 +50,7 @@ export const cut = (slug, alt, sizes, { eager = false, cls = '' } = {}) =>
 export const photo = (slug, alt, sizes, { eager = false, cls = '' } = {}) =>
   `<img${cls ? ` class="${cls}"` : ''} src="assets/img/cakes/${slug}-480.webp" srcset="assets/img/cakes/${slug}-480.webp 480w, assets/img/cakes/${slug}-900.webp 900w" sizes="${sizes}" width="900" height="1125" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 
-export const FACTS = ['Vegetarian only', 'Open every day, 11 am to 12 midnight', 'Home delivery', 'Takeaway', 'Seats inside', 'Upper Kondhwa Road, Bibvewadi', 'About ₹100 for one'];
+export const FACTS = ['Vegetarian only', 'Open every day, 11 am to 12 midnight', 'Home delivery', 'Takeaway', 'Seats inside', 'Upper Kondhwa Road, Bibvewadi'];
 
 export const FLAVOURS = [
   ['chocolate', 'Glossy ganache, dark flakes, drips and nut crunch.', 'See the chocolate cakes', ['chocolate-truffle', 'choco-zebra', 'black-and-white-drip']],
@@ -106,7 +106,15 @@ export const FAQ = {
   F8: ['Which size should I order?', 'Roughly: ½ kg serves about 4 to 6 people, 1 kg about 8 to 10, 1.5 kg about 12 to 15 and 2 kg about 16 to 20. These are approximate, and thinner slices go further.'],
   F9: ['How do I pay?', 'Ask us on WhatsApp when you order, and we’ll tell you how.'],
   F10: ['How do I keep the cake fresh?', 'Keep it in the fridge, in its box, and take it out 15 to 20 minutes before you cut it. Cream cakes don’t like heat, so don’t leave yours out for long.'],
+  F11: ['Which cake shop in Bibvewadi is open till midnight?', 'Cako Cake, on Upper Kondhwa Road. We’re open every day from 11 am to 12 midnight, and everything on our counter is vegetarian.'],
+  F12: ['Where exactly is Cako Cake?', 'Survey 658/9, Ambika Nagar, Upper Kondhwa Road, Kasat Nagar, Bibvewadi (also spelt Bibwewadi), Pune 411037. On Google Maps, search for Cako Cake or the plus code FV6G+C7.'],
+  F13: ['How do I order a cake?', 'Message us on WhatsApp at +91 84469 66779, or fill in the order slip on our Order page and it opens WhatsApp with your order typed out. We reply with the price and the time the cake will be ready.'],
+  F14: ['How much does a cake cost?', 'We don’t list prices on the website. Send us the cake you like on WhatsApp and we’ll reply with the price.'],
 };
+// questions as visible headings with the answer right under them (one source: the FAQ bank above)
+export const qaList = (ids) => `<div class="qa">${ids.map((id) => `
+          <div class="qa__item"><h3 class="qa__q">${FAQ[id][0]}</h3><p class="qa__a">${FAQ[id][1]}</p></div>`).join('')}
+        </div>`;
 // questions whose answers the owner must confirm
 const ASSUMED_FAQ = new Set(['F4', 'F5', 'F6', 'F7', 'F8', 'F10']);
 // { ask: true } ends every answer with a link that opens WhatsApp with that exact question written (home signature)
@@ -117,9 +125,10 @@ export const faqList = (ids, cls = 'faq', { ask = false } = {}) => `<div class="
         </details>`).join('')}
       </div>`;
 // FAQPage JSON-LD holding exactly the questions shown on that page
+// (answers the owner has not confirmed yet stay visible on the page but are left out of the structured data)
 export const faqJsonLd = (ids) => `<script type="application/ld+json">${JSON.stringify({
   '@context': 'https://schema.org', '@type': 'FAQPage',
-  mainEntity: ids.map((id) => ({ '@type': 'Question', name: FAQ[id][0], acceptedAnswer: { '@type': 'Answer', text: FAQ[id][1] } })),
+  mainEntity: ids.filter((id) => !ASSUMED_FAQ.has(id)).map((id) => ({ '@type': 'Question', name: FAQ[id][0], acceptedAnswer: { '@type': 'Answer', text: FAQ[id][1] } })),
 })}</script>`;
 
 // the small scalloped badge mark used between marquee items and as a bullet
