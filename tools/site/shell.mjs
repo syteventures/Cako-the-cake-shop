@@ -16,6 +16,7 @@ export const statusPill = (cls = '') => `<p class="status-chip${cls ? ` ${cls}` 
 export const motionButton = (cls = '') => `<button class="icon-btn motion-btn${cls ? ` ${cls}` : ''}" type="button" aria-pressed="false" data-motion-toggle><span class="motion-btn__pause">${icon('i-pause', 1)}</span><span class="motion-btn__play">${icon('i-play', 1)}</span><span class="visually-hidden" data-motion-label>Pause motion</span></button>`;
 
 export function page({ file, title, description, body, jsonld = '', preload = '', parts = [], bodyClass = '', ogTitle = '', robots = 'index, follow, max-image-preview:large', ogType = 'website' }) {
+  const attr = (v) => String(v).replace(/"/g, "&quot;"); // a quote in a title or description must not end the attribute
   const current = (h) => (h === file ? ' aria-current="page"' : '');
   const nav = MENU.map(([h, t]) => `<li><a href="${h}"${current(h)}>${t}</a></li>`).join('');
   const side = (hs) => hs.map((h) => MENU.find(([x]) => x === h)).map(([h, t]) => `<li><a href="${h}"${current(h)}>${t}</a></li>`).join('');
@@ -28,7 +29,7 @@ export function page({ file, title, description, body, jsonld = '', preload = ''
 <script>(function(d){try{var off=localStorage.getItem('cako-motion')==='paused'||matchMedia('(prefers-reduced-motion: reduce)').matches;if(off)return;var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0],t=n?n.type:'navigate',inside=false;try{inside=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}if(t==='reload'||/[?&]preloader/.test(location.search)||(t==='navigate'&&!inside))d.classList.add('has-pre')}catch(e){}})(document.documentElement)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${title}</title>
-<meta name="description" content="${description}">
+<meta name="description" content="${attr(description)}">
 <meta name="robots" content="${robots}">
 ${robots.startsWith('noindex') ? '' : `<link rel="canonical" href="${url}">\n`}
 <meta name="theme-color" content="#211410">
@@ -40,8 +41,8 @@ ${robots.startsWith('noindex') ? '' : `<link rel="canonical" href="${url}">\n`}
 <meta property="og:site_name" content="Cako Cake">
 <meta property="og:locale" content="en_IN">
 <meta property="og:url" content="${url}">
-<meta property="og:title" content="${ogTitle || title}">
-<meta property="og:description" content="${description}">
+<meta property="og:title" content="${attr(ogTitle || title)}">
+<meta property="og:description" content="${attr(description)}">
 <meta property="og:image" content="${SITE}assets/img/og-cako.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">

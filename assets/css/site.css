@@ -2841,6 +2841,13 @@ html.has-motion .custom__sketch-note { display: block; }
   .tt.is-ready .tt__bar { order: 3; margin-top: 16px; }
 }
 
+
+/* phones: keep the party-corner and arch-wall feature photos off the home page */
+@media (max-width: 959.98px) {
+  .inside__fig.inside__c,
+  .inside__fig.inside__d { display: none; }
+}
+
 /* ==== src/20-pages.css ==== */
 /* ---------------------------------------------------------------- inner pages: cakes.html, order.html, visit.html (brief sections 10 to 12)
    Every class here is page-scoped, so nothing collides with the home page (10-home.css):
@@ -7887,6 +7894,9 @@ html.has-motion .custom__sketch-note { display: block; }
 
 /* phones: counter turntable. The cake and its name card sit together (stage, card, then the arrows), so the name is
    visible while you look at the cake. */
+
+
+/* phones: keep the party-corner and arch-wall feature photos off the home page */
 
 /* ==== src/20-pages.css ==== */
 /* ---------------------------------------------------------------- inner pages: cakes.html, order.html, visit.html (brief sections 10 to 12)
