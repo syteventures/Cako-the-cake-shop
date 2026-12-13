@@ -3,6 +3,7 @@ import { DIRECTIONS } from '../data.mjs';
 import { TEL, PHONE_TEXT } from '../content.mjs';
 
 export default {
+  shelf: 'shop',
   slug: 'cake-shop-upper-kondhwa-road-bibvewadi',
   date: '2026-12-13',
   order: 3, // plan item 20, post 3

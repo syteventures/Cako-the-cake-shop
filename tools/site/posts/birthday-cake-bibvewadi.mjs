@@ -3,6 +3,7 @@ import { FEATURED } from '../data.mjs';
 import { cakeList } from './kit.mjs';
 
 export default {
+  shelf: 'shop',
   slug: 'birthday-cake-bibvewadi',
   date: '2026-12-13',
   order: 4, // plan item 20, post 4

@@ -3,6 +3,7 @@
 import { ALT } from '../content.mjs';
 
 export default {
+  shelf: 'plan',
   slug: 'how-long-cream-cake-outside-fridge-pune',
   date: '2026-12-13',
   order: 7,
@@ -12,7 +13,7 @@ export default {
   description: `In Pune, keep a cream cake out of the fridge for about 1 hour from March to May and no more than 2 hours in cooler months. The food-safety rule, explained.`,
   summary: `About an hour in a Pune summer, two hours at most the rest of the year. The food-safety rule behind it and the Pune temperatures.`,
   lede: `In a Pune summer, give a fresh cream cake about an hour out of the fridge, and never more than two hours in the cooler months. That comes from the US food-safety rule for perishable food, and Pune's afternoons from March to May are hotter than the 32 °C line in that rule.`,
-  image: { cake: 'pineapple', alt: ALT.pineapple },
+  image: { stock: 'cream-cake-fridge', pos: '50% 50%', alt: `A slice of sponge cake layered with whipped cream and strawberries, a whole strawberry on top` },
   related: ['how-to-carry-cake-on-bike-or-car', 'midnight-birthday-cake-pune'],
   cta: { title: 'Order a cream cake', text: `Tell us the cake and the time you'll collect it. We reply with the price and when it will be ready.`, button: 'Order on WhatsApp' },
   faq: [

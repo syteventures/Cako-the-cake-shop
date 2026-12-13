@@ -4,6 +4,7 @@
 import { ALT } from '../content.mjs';
 
 export default {
+  shelf: 'cakes',
   slug: 'is-cake-veg-or-non-veg',
   date: '2026-12-13',
   order: 9,

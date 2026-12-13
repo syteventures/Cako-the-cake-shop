@@ -4,6 +4,7 @@ import { ALT } from '../content.mjs';
 import { cakeList } from './kit.mjs';
 
 export default {
+  shelf: 'cakes',
   slug: 'black-forest-vs-chocolate-truffle',
   date: '2026-12-13',
   order: 10,

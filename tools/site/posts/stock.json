@@ -1,0 +1,50 @@
+{
+  "cut-cake": {
+    "w": 1600,
+    "h": 1067,
+    "source": "Unsplash",
+    "page": "https://unsplash.com/photos/sliced-cake-on-white-ceramic-plate-jyeJVxCTUgI",
+    "by": "Caitlyn de Wild",
+    "byUrl": "https://unsplash.com/@caities_cakes_amsterdam"
+  },
+  "carry-cake": {
+    "w": 1600,
+    "h": 1067,
+    "source": "Unsplash",
+    "page": "https://unsplash.com/photos/a-person-cutting-a-cake-with-a-knife-f1SIYaQlLoo",
+    "by": "Afif Ramdhasuma",
+    "byUrl": "https://unsplash.com/@javaistan"
+  },
+  "cake-writing": {
+    "w": 1600,
+    "h": 1067,
+    "source": "Pexels",
+    "page": "https://www.pexels.com/photo/elegant-birthday-cake-with-pink-flowers-32125166/",
+    "by": "Nati",
+    "byUrl": "https://www.pexels.com/@nati-87264186/"
+  },
+  "fondant-cake": {
+    "w": 1600,
+    "h": 1067,
+    "source": "Pexels",
+    "page": "https://www.pexels.com/photo/elegant-three-tier-floral-wedding-cake-29388920/",
+    "by": "Matheus Bertelli",
+    "byUrl": "https://www.pexels.com/@bertellifotografia/"
+  },
+  "cake-party": {
+    "w": 1600,
+    "h": 1067,
+    "source": "Unsplash",
+    "page": "https://unsplash.com/photos/cake-slices-on-wooden-table-4QrSWRqM0Fs",
+    "by": "Rafael Rodrigues",
+    "byUrl": "https://unsplash.com/@rrodriguesim"
+  },
+  "cream-cake-fridge": {
+    "w": 1600,
+    "h": 1067,
+    "source": "Unsplash",
+    "page": "https://unsplash.com/photos/white-and-red-strawberry-cake-fENvSZUzbzU",
+    "by": "Takuya Nagaoka",
+    "byUrl": "https://unsplash.com/@takuya_n"
+  }
+}

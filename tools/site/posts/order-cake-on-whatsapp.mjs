@@ -2,6 +2,7 @@
 import { PHONE_TEXT, WA_CUSTOM } from '../content.mjs';
 
 export default {
+  shelf: 'shop',
   slug: 'order-cake-on-whatsapp',
   date: '2026-12-13',
   order: 6, // plan item 20, post 6

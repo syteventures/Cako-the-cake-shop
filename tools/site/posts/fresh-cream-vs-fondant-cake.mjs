@@ -3,6 +3,7 @@
 import { ALT } from '../content.mjs';
 
 export default {
+  shelf: 'cakes',
   slug: 'fresh-cream-vs-fondant-cake',
   date: '2026-12-13',
   order: 13,
@@ -12,7 +13,7 @@ export default {
   description: `Most Indian celebration cakes are covered in whipped cream. Buttercream is richer, and fondant is a rolled sugar paste. Plus what "ice cake" means.`,
   summary: `Whipped "fresh cream", buttercream, fondant and ganache, side by side. Plus what people mean by an "ice cake".`,
   lede: `Most celebration cakes in Indian bakeries are covered in whipped cream, and in many shops that "fresh cream" is a non-dairy whipping cream. Buttercream is fat beaten with sugar and tastes richer. Fondant is a smooth sugar paste rolled out and laid over the cake like a sheet.`,
-  image: { cake: 'black-and-white-drip', alt: ALT['black-and-white-drip'] },
+  image: { stock: 'fondant-cake', pos: '28% 50%', alt: `A tall white fondant cake with a quilted pearl pattern and white sugar flowers` },
   related: ['black-forest-vs-chocolate-truffle', 'how-long-cream-cake-outside-fridge-pune'],
   cta: { title: 'Ask about a design', text: `Send us a photo of the cake you have in mind on WhatsApp, and ask what it would be covered in.`, button: 'Ask on WhatsApp' },
   faq: [

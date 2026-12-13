@@ -3,6 +3,7 @@
 // whether Devanagari can be piped are NOT confirmed: both go to WhatsApp.
 
 export default {
+  shelf: 'plan',
   slug: 'what-to-write-on-birthday-cake',
   date: '2026-12-13',
   order: 15,
@@ -12,7 +13,7 @@ export default {
   description: `Keep it to a name and 2 to 4 words. Short birthday cake lines for husband, wife, mom, dad, friends and siblings, plus Marathi and Hindi lines that fit.`,
   summary: `A name and a few words is all that fits. Short lines for family and friends, with character counts, and Marathi and Hindi lines that fit.`,
   lede: `Keep it to a name plus 2 to 4 words. A ½ kg round cake has room for only about 20 letters, and "Happy Birthday" alone takes 14 characters with the space, so on a small cake let the candles say happy birthday and write the name with a short line.`,
-  image: { shop: 'banner', alt: 'A Happy Birthday banner with pink and white balloons at Cako Cake' },
+  image: { stock: 'cake-writing', pos: '62% 50%', alt: `A white cream cake with Happy Birthday in gold letters, pink flowers and baby's breath` },
   related: ['birthday-cake-bibvewadi', 'order-cake-on-whatsapp'],
   cta: { title: 'Plan a birthday cake', text: `Type the name and the line in the order slip exactly as you want it written, then send it on WhatsApp.`, button: 'Plan a birthday cake', href: 'order.html?occasion=birthday' },
   faq: [

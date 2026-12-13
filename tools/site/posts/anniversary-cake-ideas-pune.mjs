@@ -5,6 +5,7 @@ import { ALT } from '../content.mjs';
 const fig = (slug) => `<figure class="post__cake framed">${pic({ cake: slug, alt: ALT[slug] }, '(min-width: 800px) 360px, 60vw')}</figure>`;
 
 export default {
+  shelf: 'shop',
   slug: 'anniversary-cake-ideas-pune',
   date: '2026-12-13',
   order: 7, // plan item 20, post 7

@@ -7,6 +7,7 @@
 import { cakeList } from './kit.mjs'; // optional: cakeList(['rasmalai', 'black-forest']) renders cakes with photo, name, description
 
 export default {
+  shelf: 'cakes', // cakes | plan | shop (the hub section)
   slug: 'my-new-post',                // URL: https://cako-cake.in/blog/my-new-post
   date: '2026-12-13',                 // datePublished (YYYY-MM-DD); newest posts are listed first on the hub
   // modified: '2027-01-10',          // optional dateModified (also the sitemap lastmod)

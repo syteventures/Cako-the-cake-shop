@@ -2,6 +2,7 @@
 // Not confirmed: the box, base and carry bag Cako gives, chilling at handover, delivery. None of these is stated.
 
 export default {
+  shelf: 'plan',
   slug: 'how-to-carry-cake-on-bike-or-car',
   date: '2026-12-13',
   order: 14,
@@ -11,7 +12,7 @@ export default {
   description: `Keep the cake box flat the whole way. In a car, put it on the floor, not a seat. On a scooter, the pillion holds it level with both hands. Tips for summer.`,
   summary: `Flat, level, and straight home. Where a cake goes in a car, how to carry one on a two-wheeler, and what to do about a dent.`,
   lede: `Keep the box flat and level the whole way home. In a car, put it on the floor with the AC already running, not on a seat or a lap. On a two-wheeler, the pillion holds the box level with both hands under the base, and you ride the shortest route straight home and into the fridge.`,
-  image: { shop: 'arch-cake-2', alt: 'A yellow cake in front of a lit arch with the Cako sign' },
+  image: { stock: 'carry-cake', pos: '55% 50%', alt: `Two hands setting a small pink cake with gold stars into an open white cake box` },
   related: ['how-long-cream-cake-outside-fridge-pune', 'cake-shop-upper-kondhwa-road-bibvewadi'],
   cta: { title: 'Order, then collect', text: `Order on WhatsApp, tell us when you'll come, and collect the cake from our counter before 12 midnight.`, button: 'Order on WhatsApp' },
   faq: [

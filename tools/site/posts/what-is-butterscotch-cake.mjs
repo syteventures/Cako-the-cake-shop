@@ -5,6 +5,7 @@ import { ALT } from '../content.mjs';
 import { cakeList } from './kit.mjs';
 
 export default {
+  shelf: 'cakes',
   slug: 'what-is-butterscotch-cake',
   date: '2026-12-13',
   order: 18,

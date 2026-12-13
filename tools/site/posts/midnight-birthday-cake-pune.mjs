@@ -2,6 +2,7 @@
 import { PHONE_TEXT } from '../content.mjs';
 
 export default {
+  shelf: 'shop',
   slug: 'midnight-birthday-cake-pune',
   date: '2026-12-13',
   order: 2, // plan item 20, post 2

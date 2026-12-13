@@ -2,6 +2,7 @@
 // Methods from Wilton and BAM Academy. Cako's cake diameters are not confirmed, so no real sizes are drawn.
 
 export default {
+  shelf: 'plan',
   slug: 'how-to-cut-a-round-cake',
   date: '2026-12-13',
   order: 11,
@@ -11,7 +12,7 @@ export default {
   description: `Cut 8, 12 or 16 pieces as wedges from the centre. For 20 or 30, cut a ring about 2 inches in from the edge first. Step by step, with a table.`,
   summary: `Wedges for up to 16 pieces, a ring cut for 20 or more. Step by step, plus how to get clean slices through cream.`,
   lede: `For 8, 12 or 16 pieces, cut wedges from the centre: halve the cake, quarter it, then split each quarter into 2, 3 or 4. For 20 or more, cut a circle about 2 inches (5 cm) in from the edge, slice that outer ring into narrow pieces, then cut the middle into wedges.`,
-  image: { shop: 'arch-cake', alt: 'A yellow cake on the counter in front of a lit arch with the red Cako sign' },
+  image: { stock: 'cut-cake', pos: '30% 50%', alt: `A round red velvet cake with white cream icing, one wedge cut out and the slice on a cake server` },
   related: ['how-much-cake-per-person-kg-guide', 'birthday-cake-bibvewadi'],
   cta: { title: 'Order a cake for the party', text: `Tell us how many people are coming and we'll help you pick the size.`, button: 'Order on WhatsApp' },
   faq: [

@@ -4,6 +4,7 @@ import { ALT } from '../content.mjs';
 import { cakeList } from './kit.mjs';
 
 export default {
+  shelf: 'cakes',
   slug: 'what-is-rasmalai-cake',
   date: '2026-12-13',
   order: 12,

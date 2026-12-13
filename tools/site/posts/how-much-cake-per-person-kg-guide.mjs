@@ -2,6 +2,7 @@
 // Servings follow the site's own size guide (FAQ F8). Sizes offered and cake diameters are not confirmed: ask on WhatsApp.
 
 export default {
+  shelf: 'plan',
   slug: 'how-much-cake-per-person-kg-guide',
   date: '2026-12-13',
   order: 8,
@@ -11,7 +12,7 @@ export default {
   description: `A 1 kg cake serves about 8 to 10 people and ½ kg about 4 to 6. A guest-count table from 4 to 60 people, and how to adjust it for kids and rich cakes.`,
   summary: `A 1 kg cake serves about 8 to 10 people. A table from 4 to 60 guests, plus when to order a little more or a little less.`,
   lede: `A 1 kg cake serves about 8 to 10 people, and a ½ kg cake about 4 to 6. Work it out at roughly 100 g of cake a person, and cut thinner slices if you need it to go further.`,
-  image: { shop: 'party-cakes', alt: 'Three cakes on a low table in front of the teal sofa and balloons at Cako Cake' },
+  image: { stock: 'cake-party', pos: '38% 50%', alt: `Slices of red velvet and vanilla cake on clear party plates on a wooden table` },
   related: ['how-to-cut-a-round-cake', 'birthday-cake-bibvewadi'],
   cta: { title: 'Tell us the headcount', text: `Send the number of guests with your order on WhatsApp, and we'll help you settle the size.`, button: 'Order on WhatsApp' },
   faq: [

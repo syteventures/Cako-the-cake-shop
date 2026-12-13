@@ -2,6 +2,8 @@
 import { cakeList } from './kit.mjs';
 
 export default {
+  shelf: 'shop',
+  featured: true,
   slug: 'new-years-eve-cake-bibvewadi',
   date: '2026-12-13',
   order: 1, // plan item 20, post 1
