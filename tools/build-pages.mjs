@@ -4,6 +4,7 @@
 // Styles: edit assets/css/src/*.css (and the component files in assets/css/parts/ listed in PARTS);
 // they are joined, in file-name order, into assets/css/site.css. Never edit site.css by hand.
 import fs from 'node:fs';
+import { execSync } from 'node:child_process';
 import path from 'node:path';
 import { root, SITE, cleanPath } from './site/data.mjs';
 import { NAV } from './site/shell.mjs';
@@ -41,7 +42,11 @@ const BLOG = [['blog/index.html', hubPage()], ...POSTS.map((p) => [postFile(p), 
 for (const f of fs.readdirSync(path.join(root, 'blog'))) if (f.endsWith('.html') && !BLOG.some(([x]) => x === `blog/${f}`)) fs.rmSync(path.join(root, 'blog', f));
 for (const [f, html] of [['index.html', home], ['cakes.html', cakes], ['order.html', order], ['visit.html', visit], ['gallery.html', gallery], ['404.html', notfound], ...BLOG]) fs.writeFileSync(path.join(root, f), clean(abs(html)));
 // sitemap: the live address with clean URLs; blog posts carry their dateModified as lastmod
-const urls = [...NAV.map(([h]) => [h]), ['blog/index.html', POSTS.map((p) => p.modified || p.date).sort().at(-1)], ...POSTS.map((p) => [postFile(p), p.modified || p.date])];
+// core pages: newest git commit date of the page's own module or the shared files every page is built from
+const gitDate = (f) => { try { return execSync(`git log -1 --format=%cs -- "${f}"`, { cwd: root }).toString().trim(); } catch { return ''; } };
+const SHARED = ['tools/site/shell.mjs', 'tools/site/content.mjs', 'tools/site/data.mjs'].map(gitDate);
+const pageDate = (h) => [gitDate(`tools/site/${h === 'index.html' ? 'home' : h.replace('.html', '')}.mjs`), ...SHARED].filter(Boolean).sort().at(-1);
+const urls = [...NAV.map(([h]) => [h, pageDate(h)]), ['blog/index.html', POSTS.map((p) => p.modified || p.date).sort().at(-1)], ...POSTS.map((p) => [postFile(p), p.modified || p.date])];
 fs.writeFileSync(path.join(root, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([h, d]) => `  <url><loc>${SITE}${cleanPath(h)}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(root, 'public/robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
 // llms.txt: a plain-text summary for AI assistants, confirmed facts only (no prices, no unconfirmed services)

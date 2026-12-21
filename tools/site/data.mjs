@@ -16,7 +16,6 @@ export const crumbs = (list) => `<script type="application/ld+json">${JSON.strin
 })}</script>`;
 export const PHONE = '+918446966779';
 export const DIRECTIONS = 'https://www.google.com/maps/dir/?api=1&amp;destination=Cako+Cake&amp;destination_place_id=ChIJoXZOdifrwjsRGWtERyUqq4A';
-export const ZOMATO = 'https://www.zomato.com/pune/kekiz-the-cake-shop-2-bibvewadi';
 
 // The shop's own cakes: [slug, name, category, description]. Names describe the photo. No prices: the shop sends
 // today's price on WhatsApp for each order, and the site never shows or stores invented ones.

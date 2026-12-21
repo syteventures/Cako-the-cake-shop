@@ -37,7 +37,7 @@ const midnightSection = midnightClock({ id: 'midnight', level: 2, heading: 'How 
   .replace(/(<p class="mclock__lede">[\s\S]*?<\/p>)/, '$1\n      <p class="mr mclock__mr"><span lang="mr">मध्यरात्रीचा केक, अगदी वेळेवर.</span><span class="mr__en">A midnight cake, right on time.</span></p>')
   .replace(/<\/ol>(\s*)<\/div>(\s*)<\/section>\s*$/, `</ol>
     <div class="mclock__foot">
-      <p class="small" data-assumed>The times show an example evening, not a cut-off. Ask us on WhatsApp how late we can take your order.</p>
+      <p class="small" data-assumed>The times show an example evening, not a cut-off. Ask us on WhatsApp how late we can take your order. <a class="link" href="/blog/midnight-birthday-cake-pune">Our midnight cake guide</a></p>
       <a class="btn btn--primary" href="order.html?occasion=midnight">Plan a midnight cake</a>
     </div>$1</div>$2</section>`)
   .replace('<section class="mclock', '<section data-ground="night-3" class="mclock');
@@ -59,7 +59,7 @@ export default page({
     <div class="wrap hero__grid">
       <h1 class="hero__title" id="hero-title">
         <span class="hero__kicker label">Vegetarian cake shop in Bibvewadi, Pune</span>
-        <span class="hero__display display-xl"><span class="hero__line" data-split>Bringing sweetness</span><span class="hero__line hero__line--accent" data-split>to every occasion.</span></span>
+        <span class="hero__display display-xl"><span class="hero__line" data-split>Bringing sweetness</span> <span class="hero__line hero__line--accent" data-split>to every occasion.</span></span>
       </h1>
       <div class="hero__stage">
         <div class="hero__cake" role="img" aria-label="A three-tier cake wrapped in photos of Cako cakes, turning on a cake stand, with number candles 1 and 2.">
@@ -75,8 +75,8 @@ export default page({
         </div>
         <div class="hero__panel">
           <ul class="hero__facts" data-enter>
-            <li><b>100%</b><span>vegetarian, always</span></li>
-            <li><b>11–12</b><span>open daily, am to midnight</span></li>
+            <li><b>100%</b> <span>vegetarian</span></li>
+            <li><b>11–12</b> <span>open daily, 11 am to 12 midnight</span></li>
           </ul>
           <div class="hero__status" data-enter>${live('hero__live', 'Open now, &lt;svg class=&quot;live__clock&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;9&quot;/&gt;&lt;path d=&quot;M12 7v5l3 2&quot;/&gt;&lt;/svg&gt;&lt;strong&gt;{left}&lt;/strong&gt; left')}</div>
           <p class="hero__note small" data-enter data-assumed>Home delivery, takeaway and seats inside.</p>
@@ -111,11 +111,11 @@ export default page({
     <svg class="dd dd--confetti" width="60" viewBox="0 0 100 60" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="5" fill="#F07AA0"/><path d="M40 8l8 8M48 8l-8 8" stroke="#3FB6E8" stroke-width="4"/><path d="M76 10l6 10-12 0z" fill="#FFC93C"/><path d="M22 44c4-6 8 6 12 0s8 6 12 0" stroke="#7ED36B" stroke-width="4"/><circle cx="72" cy="46" r="5" fill="#9B7BE8"/><path d="M92 30l-4 8" stroke="#E5233B" stroke-width="4"/></svg>
   </div>
     <div class="wrap">
-      ${head('counter', 'On the counter tonight', 'Eight counter favourites. Swipe or turn through them, stop on one, and the order slip opens with that cake already chosen.')}
+      ${head('counter', 'From our counter', 'Eight counter favourites. Swipe or turn through them, stop on one, and the order slip opens with that cake already chosen.')}
       ${turntable(FEATURED.map((s) => bySlug[s]), undefined, { autoplay: 0 }).replace(/<\/div>\s*$/, `<aside class="tt__note" aria-label="Visiting the counter">
-          <p class="tt__note-eyebrow label">Tonight at the counter</p>
-          <p class="tt__note-title">Walk in, point, take it home.</p>
-          <p class="tt__note-text">These eight are on the stand right now. Come by before midnight, pick the one you like and carry it home fresh. Want it delivered? Send your address on WhatsApp and we’ll confirm.</p>
+          <p class="tt__note-eyebrow label">At the counter</p>
+          <p class="tt__note-title">Walk in and pick a cake from the counter.</p>
+          <p class="tt__note-text">Eight of our regular cakes. Not every cake is on the counter every day, so message us on WhatsApp before you come. Want it delivered? Send your address on WhatsApp and we’ll confirm.</p>
           <ul class="tt__note-chips" role="list"><li>Open till 12</li><li>100% vegetarian</li><li>Home delivery</li></ul>
         </aside></div>`)}
       <div class="counter__foot">
@@ -127,10 +127,10 @@ export default page({
 
   <section class="sec inside" id="inside" data-ground="night-3" aria-labelledby="inside-title">
     <div class="wrap">
-      ${head("inside", "Come in, it’s lit till twelve", "Glowing arches, a counter full of cakes and a corner for birthdays. This is the shop on Upper Kondhwa Road.", true)}
+      ${head("inside", "Come in, it’s lit till twelve", "Our shop on Upper Kondhwa Road has a red wall with lit white arches, a glass case of cakes, and a party corner with a teal sofa and balloons.", true)}
       <div class="inside__grid">
         <figure class="inside__fig inside__a"><img src="assets/img/shop/arch-cake-800.webp" srcset="assets/img/shop/arch-cake-800.webp 800w, assets/img/shop/arch-cake-1600.webp 1600w" sizes="(min-width: 960px) 34vw, 92vw" width="800" height="1000" alt="A yellow cake on the counter in front of a lit arch with the red Cako sign" loading="lazy" decoding="async"><figcaption>Under the arch</figcaption></figure>
-        <figure class="inside__fig inside__v"><video muted loop playsinline preload="none" poster="assets/img/shop/display-loop-poster.jpg" width="600" height="1066" data-autoloop aria-label="A slow pan along the lit display case full of cakes"><source data-src="assets/img/shop/display-loop.mp4" type="video/mp4"></video><figcaption>The counter, tonight</figcaption></figure>
+        <figure class="inside__fig inside__v"><video muted loop playsinline preload="none" poster="assets/img/shop/display-loop-poster.webp" width="600" height="1066" data-autoloop aria-label="A slow pan along the lit display case full of cakes"><source data-src="assets/img/shop/display-loop.mp4" type="video/mp4"></video><figcaption>The counter, tonight</figcaption></figure>
         <figure class="inside__fig inside__c"><img src="assets/img/shop/party-800.webp" srcset="assets/img/shop/party-800.webp 800w, assets/img/shop/party-1600.webp 1600w" sizes="(min-width: 960px) 30vw, 92vw" width="800" height="1000" alt="The party corner: a teal sofa, pink and white balloons and a Happy Birthday banner" loading="lazy" decoding="async"><figcaption>The party corner</figcaption></figure>
         <figure class="inside__fig inside__d"><img src="assets/img/shop/interior-800.webp" srcset="assets/img/shop/interior-800.webp 800w, assets/img/shop/interior-1600.webp 1600w" sizes="(min-width: 960px) 30vw, 92vw" width="800" height="533" alt="The Cako wall: red with white arches, shelves and the cake counters" loading="lazy" decoding="async"><figcaption>The arch wall</figcaption></figure>
       </div>
@@ -171,7 +171,7 @@ export default page({
   <section class="sec flavours" id="flavours" data-ground="night" aria-labelledby="flavours-title">
     <div class="wrap flavours__grid">
       <div class="flavours__pick">
-        ${head('flavours', 'Start with a flavour', 'Twenty-two cakes in four groups. Pick the one that sounds like tonight.')}
+        ${head('flavours', 'Start with a flavour', 'Twenty-two cakes in four groups: chocolate, fruit and cream, classics, and celebration.')}
         <ul class="families" role="list" data-families>
           ${FLAVOURS.map(([k, desc, linkText], i) => `<li class="family${i === 0 ? ' is-on' : ''}" data-family="${k}">
             <button class="family__btn" type="button" aria-pressed="${i === 0}" aria-controls="fan-${k}"><span class="family__name">${CAT_NAMES[k]}</span><span class="family__n">${catCount(k)} cakes</span></button>
@@ -222,6 +222,7 @@ export default page({
           <tbody>${SIZES.map(([s, n, g]) => `<tr><th scope="row">${s}</th><td>${n}</td><td>${g}</td></tr>`).join('')}</tbody>
         </table>
         <p class="small" data-assumed>Prices depend on the cake, the size and the design. WhatsApp us what you need and we’ll send you today’s price.</p>
+        <p class="small"><a class="link" href="/blog/how-much-cake-per-person-kg-guide">How much cake per person: our kg guide</a></p>
         <a class="btn btn--primary sizes__order" href="order.html?size=1kg" data-size-order>Order this size</a>
       </div>
       <div class="sizes__guide">${sizeGuide({ tone: 'paper', selected: '1' })}</div>
@@ -269,8 +270,8 @@ export default page({
     <div class="wrap">
       <header class="sec__head reviews__head">
         <p class="label reviews__eyebrow">From our guests</p>
-        <h2 class="h2" id="reviews-title">Kind words</h2>
-        <p class="lede reviews__lede">Birthdays, anniversaries and plain Tuesday cravings. Here is what our guests wrote about us on Google.</p>
+        <h2 class="h2" id="reviews-title">Google reviews</h2>
+        <p class="lede reviews__lede">Reviews from our Google listing, quoted as written.</p>
       </header>
       <div class="board">
         <ul class="notes" role="list">
@@ -294,6 +295,7 @@ export default page({
         ${head('faq', 'Before you order')}
         ${faqList(HOME_FAQ, 'faq', { ask: true })}
         <a class="link faqs__more" href="order.html#faq">More questions</a>
+        <p class="small"><a class="link" href="/blog/is-cake-veg-or-non-veg">Is cake veg or non-veg? Our guide</a></p>
       </div>
       <aside class="faqs__help paper-card" aria-labelledby="help-title">
         <p class="name" id="help-title">Not answered here?</p>

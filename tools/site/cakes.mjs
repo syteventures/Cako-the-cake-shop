@@ -113,7 +113,7 @@ export default page({
         <div class="case-hero__num" aria-hidden="true">22</div>
       </div>
       <div class="case-hero__copy">
-        <p class="lede">Vegetarian birthday cakes from our cake shop on Upper Kondhwa Road, Bibvewadi. Chocolate, fruit and cream, the classics, and two cakes made for big days, in ½ kg and 1 kg.</p>
+        <p class="lede">Vegetarian birthday cakes from our cake shop on Upper Kondhwa Road, Bibvewadi. Chocolate, fruit and cream, classics, and two celebration cakes: the red velvet heart and the butterfly cake, in ½ kg and 1 kg.</p>
         <p class="small" data-assumed>Prices depend on the cake, the size and the design. WhatsApp us what you need and we’ll send you today’s price.</p>
       </div>
     </div>
@@ -148,7 +148,7 @@ export default page({
         <span class="sstrip__item"><b class="sstrip__kg">2 kg</b><span class="visually-hidden">,</span> about 16 to 20.</span>
         <span class="sstrip__item sstrip__item--all">All approximate.</span>
       </p>
-      <a class="link sstrip__link" href="index.html#sizes">Read the size guide</a>
+      <a class="link sstrip__link" href="/blog/how-much-cake-per-person-kg-guide">Read the size guide</a>
     </div>
   </section>
 
@@ -158,7 +158,7 @@ export default page({
       <ul class="know__list" role="list">
         <li>${icon('i-leaf')}<span>Everything at Cako is vegetarian.</span></li>
         <li data-assumed>${almond}<span>Several cakes have almonds or nut crunch. Tell us about any allergy when you order.</span></li>
-        <li data-assumed>${icon('i-message-circle')}<span>For anything about ingredients, including egg, ask us on WhatsApp.</span></li>
+        <li data-assumed>${icon('i-message-circle')}<span>For anything about ingredients, including egg, ask us on WhatsApp. <a class="link" href="/blog/is-cake-veg-or-non-veg">Is cake veg or non-veg?</a></span></li>
         <li data-assumed>${icon('i-clock')}<span>Not every cake is on the counter every day. Ask us what’s ready today.</span></li>
       </ul>
     </div>

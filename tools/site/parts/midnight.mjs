@@ -106,7 +106,7 @@ export function midnightClock(o = {}) {
   const steps = [
     {
       w: '9:00 pm', t: 'Send the order',
-      p: 'Cake, size and the name for the top, on WhatsApp. The earlier you send it, the calmer the night.',
+      p: 'Send the cake, the size and the name for the top on WhatsApp, as early as you can.',
     },
     { w: '10:30 pm', t: 'We confirm', p: 'We reply with the price and the time your cake will be ready.' },
     { w: '11:30 pm', t: 'Collect it', p: 'Pick it up from the counter on Upper Kondhwa Road before 12. For delivery, ask us on WhatsApp first.' },

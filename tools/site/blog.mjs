@@ -207,7 +207,7 @@ export function hubPage() {
   return page({
     file: HUB,
     title: 'Cako Cake Blog: Cake Guides from Bibvewadi, Pune',
-    description: 'Cake guides from Cako Cake, a vegetarian cake shop on Upper Kondhwa Road, Bibvewadi, Pune: cake types, how much to order, cutting, carrying and ordering on WhatsApp.',
+    description: 'Cake guides from Cako Cake, a vegetarian cake shop on Upper Kondhwa Road, Bibvewadi, Pune: cake types, sizes, cutting, carrying and WhatsApp orders.',
     ogTitle: 'The Cako Cake blog',
     bodyClass: 'page-blog',
     jsonld: [part('jsonld.html'), `<script type="application/ld+json">${JSON.stringify(blog)}</script>`, crumbs(trail)].join('\n'),

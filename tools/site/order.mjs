@@ -43,7 +43,7 @@ const slip = `<form class="slip paper-card" id="slip" data-ground="paper" novali
             <div class="field slip__name" data-assumed>
               <label for="f-name">Name on the cake <span class="field__opt">(optional)</span></label>
               <input class="input" id="f-name" name="name" type="text" maxlength="20" autocomplete="off" spellcheck="false" placeholder="Ishaan" aria-describedby="f-name-hint" enterkeyhint="next">
-              <p class="field__hint" id="f-name-hint">Up to 20 characters. Leave it empty for no writing.</p>
+              <p class="field__hint" id="f-name-hint">Up to 20 characters. Leave it empty for no writing. <a class="link" href="/blog/what-to-write-on-birthday-cake">Ideas for what to write</a></p>
             </div>
             <div class="field slip__wish" data-assumed>
               <label for="f-wish">Wish</label>
@@ -201,12 +201,12 @@ export default page({
     <div class="wrap ip-grid">
       <h2 class="h2 ocare__title" id="care-title">Getting it home</h2>
       <ol class="ocare__list" data-assumed>
-        <li>Carry the box flat and level. In a car, the floor is flatter than a seat.</li>
+        <li><span>Carry the box flat and level. In a car, the floor is flatter than a seat. <a class="link" href="/blog/how-to-carry-cake-on-bike-or-car">How to carry a cake on a bike or in a car</a></span></li>
         <li>On a scooter, keep the box level and take the speed breakers slowly.</li>
         <li>Keep it out of the sun.</li>
         <li>Put it in the fridge, in its box, as soon as you’re home.</li>
         <li>Take it out 15 to 20 minutes before you cut it.</li>
-        <li>Cream cakes don’t like heat. Put what’s left back in the fridge soon after cutting.</li>
+        <li><span>Cream cakes don’t like heat. Put what’s left back in the fridge soon after cutting. <a class="link" href="/blog/how-long-cream-cake-outside-fridge-pune">How long a cream cake can stay out</a></span></li>
         <li>Ask us how long your cake keeps.</li>
       </ol>
     </div>
